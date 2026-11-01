@@ -1,0 +1,11 @@
+# Your business data (memory, runs, approvals, knowledge) stays local by default.
+# Remove this line if you want to commit your workspace to a private repo.
+workspace/
+
+# Real integration config may hold tokens; commit .mcp.json.example instead.
+.mcp.json
+.claude/settings.local.json
+
+__pycache__/
+*.pyc
+.DS_Store
