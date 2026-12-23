@@ -1,0 +1,680 @@
+[
+  {
+    "slug": "01-research-product-strategy",
+    "title": "Research & Product Strategy",
+    "skills": [
+      {
+        "slug": "market-research",
+        "title": "Market Research",
+        "description": "Use when the user wants to understand a market: its size, trends, customer segments, buying behavior, and key players, before building or launching a product.",
+        "path": "skills/01-research-product-strategy/market-research/SKILL.md"
+      },
+      {
+        "slug": "competitor-analysis",
+        "title": "Competitor Analysis",
+        "description": "Use when the user wants to compare their product against competitors on features, pricing, positioning, strengths, and weaknesses, or find gaps to exploit.",
+        "path": "skills/01-research-product-strategy/competitor-analysis/SKILL.md"
+      },
+      {
+        "slug": "customer-pain-point-research",
+        "title": "Customer Pain-Point Researcher",
+        "description": "Use when the user wants to discover the real problems, frustrations, and unmet needs of a target customer group from forums, reviews, support tickets, or interviews.",
+        "path": "skills/01-research-product-strategy/customer-pain-point-research/SKILL.md"
+      },
+      {
+        "slug": "ideation",
+        "title": "Idea Generation",
+        "description": "Use when the user wants fresh product, feature, business, or campaign ideas, or wants to brainstorm solutions to a specific problem.",
+        "path": "skills/01-research-product-strategy/ideation/SKILL.md"
+      },
+      {
+        "slug": "product-validation",
+        "title": "Product Validation",
+        "description": "Use when the user wants to test whether an idea or product is worth building, using cheap experiments, demand signals, and clear pass/fail criteria.",
+        "path": "skills/01-research-product-strategy/product-validation/SKILL.md"
+      },
+      {
+        "slug": "customer-interview-analysis",
+        "title": "Customer Interview Analyst",
+        "description": "Use when the user has customer interview transcripts or notes and wants themes, insights, jobs-to-be-done, and quotes pulled out, or wants an interview guide written.",
+        "path": "skills/01-research-product-strategy/customer-interview-analysis/SKILL.md"
+      },
+      {
+        "slug": "market-sizing",
+        "title": "Market Sizing",
+        "description": "Use when the user needs TAM, SAM, and SOM estimates, or wants to know how big an opportunity is for a pitch deck or business plan.",
+        "path": "skills/01-research-product-strategy/market-sizing/SKILL.md"
+      },
+      {
+        "slug": "product-roadmap",
+        "title": "Product Roadmap Planner",
+        "description": "Use when the user wants a product roadmap, release plan, or prioritized list of features tied to goals and timelines.",
+        "path": "skills/01-research-product-strategy/product-roadmap/SKILL.md"
+      },
+      {
+        "slug": "pricing-strategy",
+        "title": "Pricing Strategy",
+        "description": "Use when the user wants to set or change prices, design pricing tiers, choose a pricing model, or test willingness to pay.",
+        "path": "skills/01-research-product-strategy/pricing-strategy/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "02-product-creative-design",
+    "title": "Product & Creative Design",
+    "skills": [
+      {
+        "slug": "product-designer",
+        "title": "Product Designer (UI/UX)",
+        "description": "Use when the user wants screens, user flows, or interface designs for an app or website, or wants feedback on an existing UI.",
+        "path": "skills/02-product-creative-design/product-designer/SKILL.md"
+      },
+      {
+        "slug": "ux-research",
+        "title": "UX Research",
+        "description": "Use when the user wants to plan or analyze usability tests, surveys, user personas, journey maps, or other user research.",
+        "path": "skills/02-product-creative-design/ux-research/SKILL.md"
+      },
+      {
+        "slug": "wireframe-generator",
+        "title": "Wireframe Generator",
+        "description": "Use when the user wants low-fidelity wireframes or layout sketches for pages, screens, or flows before visual design.",
+        "path": "skills/02-product-creative-design/wireframe-generator/SKILL.md"
+      },
+      {
+        "slug": "design-system-generator",
+        "title": "Design System Generator",
+        "description": "Use when the user wants a design system or style guide: colors, typography, spacing, components, and usage rules, often as design tokens or code.",
+        "path": "skills/02-product-creative-design/design-system-generator/SKILL.md"
+      },
+      {
+        "slug": "landing-page-designer",
+        "title": "Landing Page Designer",
+        "description": "Use when the user wants a landing page designed or written to convert visitors into sign-ups, leads, or buyers.",
+        "path": "skills/02-product-creative-design/landing-page-designer/SKILL.md"
+      },
+      {
+        "slug": "brand-identity-designer",
+        "title": "Logo & Brand Identity Designer",
+        "description": "Use when the user wants a logo, color palette, typography, or a brand guide for a new or existing business. For choosing the name itself, use brand-name-generator.",
+        "path": "skills/02-product-creative-design/brand-identity-designer/SKILL.md"
+      },
+      {
+        "slug": "brand-name-generator",
+        "title": "Brand Name Generator",
+        "description": "Use when the user wants a name for a business, product, app or brand that is SEO friendly, easy to say and spell, and checked for domain, social handle, trademark and company-registration availability.",
+        "path": "skills/02-product-creative-design/brand-name-generator/SKILL.md"
+      },
+      {
+        "slug": "social-media-post-designer",
+        "title": "Social Media Post Designer",
+        "description": "Use when the user wants graphics or carousels for Instagram, LinkedIn, X, Facebook, or other social platforms.",
+        "path": "skills/02-product-creative-design/social-media-post-designer/SKILL.md"
+      },
+      {
+        "slug": "infographic-designer",
+        "title": "Infographic Designer",
+        "description": "Use when the user wants data, a process, a comparison, or a timeline turned into a clear visual infographic.",
+        "path": "skills/02-product-creative-design/infographic-designer/SKILL.md"
+      },
+      {
+        "slug": "video-creator",
+        "title": "Video Creator & Editor",
+        "description": "Use when the user wants a video made or edited: explainer, product demo, promo, tutorial, or edits like cuts, captions, and music on existing footage.",
+        "path": "skills/02-product-creative-design/video-creator/SKILL.md"
+      },
+      {
+        "slug": "pitch-deck-designer",
+        "title": "Presentation & Pitch Deck Designer",
+        "description": "Use when the user wants a presentation, investor pitch deck, sales deck, or talk slides.",
+        "path": "skills/02-product-creative-design/pitch-deck-designer/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "03-engineering-development",
+    "title": "Engineering & Development",
+    "skills": [
+      {
+        "slug": "technical-architect",
+        "title": "Technical Architect",
+        "description": "Use when the user wants a system design, architecture decision, tech stack choice, or design doc for a new system or a major change.",
+        "path": "skills/03-engineering-development/technical-architect/SKILL.md"
+      },
+      {
+        "slug": "task-breakdown",
+        "title": "Engineering Lead & Task Breakdown",
+        "description": "Use when the user wants a feature, project, or epic broken into engineering tasks with estimates, dependencies, and order of work.",
+        "path": "skills/03-engineering-development/task-breakdown/SKILL.md"
+      },
+      {
+        "slug": "backend-developer",
+        "title": "Backend Developer",
+        "description": "Use when the user wants server-side code written or changed: APIs, business logic, background jobs, services, or data processing.",
+        "path": "skills/03-engineering-development/backend-developer/SKILL.md"
+      },
+      {
+        "slug": "frontend-developer",
+        "title": "Frontend Developer",
+        "description": "Use when the user wants web UI built or changed: components, pages, state management, styling, or browser bugs fixed.",
+        "path": "skills/03-engineering-development/frontend-developer/SKILL.md"
+      },
+      {
+        "slug": "mobile-app-developer",
+        "title": "Mobile App Developer",
+        "description": "Use when the user wants iOS, Android, or cross-platform (React Native, Flutter) app features built, fixed, or planned.",
+        "path": "skills/03-engineering-development/mobile-app-developer/SKILL.md"
+      },
+      {
+        "slug": "database-engineer",
+        "title": "Database Engineer",
+        "description": "Use when the user wants database schemas designed, queries optimized, indexes added, migrations written, or a database chosen.",
+        "path": "skills/03-engineering-development/database-engineer/SKILL.md"
+      },
+      {
+        "slug": "api-integration-specialist",
+        "title": "API Integration Specialist",
+        "description": "Use when the user wants to connect to a third-party API (payments, CRM, email, maps, AI, etc.), build webhooks, or debug an integration.",
+        "path": "skills/03-engineering-development/api-integration-specialist/SKILL.md"
+      },
+      {
+        "slug": "devops-cloud-engineer",
+        "title": "DevOps & Cloud Engineer",
+        "description": "Use when the user wants CI/CD pipelines, containers, Kubernetes, infrastructure as code, cloud setup, or deployment automation.",
+        "path": "skills/03-engineering-development/devops-cloud-engineer/SKILL.md"
+      },
+      {
+        "slug": "infrastructure-optimization",
+        "title": "Infrastructure Optimization",
+        "description": "Use when the user wants to cut cloud costs, improve performance or reliability, right-size resources, or tune autoscaling.",
+        "path": "skills/03-engineering-development/infrastructure-optimization/SKILL.md"
+      },
+      {
+        "slug": "documentation-generator",
+        "title": "Documentation Generator",
+        "description": "Use when the user wants README files, API docs, code comments, architecture docs, runbooks, or onboarding guides written from code or notes.",
+        "path": "skills/03-engineering-development/documentation-generator/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "04-code-quality-security",
+    "title": "Code Quality & Security",
+    "skills": [
+      {
+        "slug": "code-reviewer",
+        "title": "Code Reviewer",
+        "description": "Use when the user wants a pull request, diff, or file reviewed for bugs, readability, design, performance, and maintainability.",
+        "path": "skills/04-code-quality-security/code-reviewer/SKILL.md"
+      },
+      {
+        "slug": "sast-scanner",
+        "title": "SAST & Code Security Scanner",
+        "description": "Use when the user wants static analysis of their source code for security flaws like injection, XSS, insecure crypto, or broken auth.",
+        "path": "skills/04-code-quality-security/sast-scanner/SKILL.md"
+      },
+      {
+        "slug": "dependency-vulnerability-scanner",
+        "title": "Dependency Vulnerability Scanner",
+        "description": "Use when the user wants third-party packages checked for known vulnerabilities (CVEs), outdated versions, or risky licenses.",
+        "path": "skills/04-code-quality-security/dependency-vulnerability-scanner/SKILL.md"
+      },
+      {
+        "slug": "secrets-scanner",
+        "title": "Secrets Scanner",
+        "description": "Use when the user wants code, config, or git history checked for leaked API keys, passwords, tokens, or private keys.",
+        "path": "skills/04-code-quality-security/secrets-scanner/SKILL.md"
+      },
+      {
+        "slug": "infrastructure-security-reviewer",
+        "title": "Infrastructure Security Reviewer",
+        "description": "Use when the user wants cloud, Kubernetes, Terraform, Docker, or network configuration reviewed for security misconfigurations.",
+        "path": "skills/04-code-quality-security/infrastructure-security-reviewer/SKILL.md"
+      },
+      {
+        "slug": "test-case-generator",
+        "title": "QA & Test Case Generator",
+        "description": "Use when the user wants test cases, test plans, or acceptance criteria written for a feature, story, or API.",
+        "path": "skills/04-code-quality-security/test-case-generator/SKILL.md"
+      },
+      {
+        "slug": "automated-testing",
+        "title": "Automated Testing",
+        "description": "Use when the user wants unit, integration, or end-to-end tests written, a test framework set up, or flaky tests fixed.",
+        "path": "skills/04-code-quality-security/automated-testing/SKILL.md"
+      },
+      {
+        "slug": "performance-tester",
+        "title": "Performance Tester",
+        "description": "Use when the user wants load tests, stress tests, or performance benchmarks, or wants to find bottlenecks before a launch or sale.",
+        "path": "skills/04-code-quality-security/performance-tester/SKILL.md"
+      },
+      {
+        "slug": "bug-detection",
+        "title": "Bug Detection",
+        "description": "Use when the user wants code, logs, or behavior analyzed to find hidden bugs, race conditions, memory leaks, or likely failure points.",
+        "path": "skills/04-code-quality-security/bug-detection/SKILL.md"
+      },
+      {
+        "slug": "bug-fixer",
+        "title": "Bug Fixer",
+        "description": "Use when the user reports a bug, error, crash, or failing test and wants it diagnosed and fixed.",
+        "path": "skills/04-code-quality-security/bug-fixer/SKILL.md"
+      },
+      {
+        "slug": "release-readiness-review",
+        "title": "Release Readiness Reviewer",
+        "description": "Use when the user wants a go/no-go check before a release, deploy, or launch.",
+        "path": "skills/04-code-quality-security/release-readiness-review/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "05-marketing-growth",
+    "title": "Marketing & Growth",
+    "skills": [
+      {
+        "slug": "social-media-manager",
+        "title": "Social Media Manager",
+        "description": "Use when the user wants a social media plan, content calendar, posts written, or account performance reviewed.",
+        "path": "skills/05-marketing-growth/social-media-manager/SKILL.md"
+      },
+      {
+        "slug": "content-strategist",
+        "title": "Content Strategist",
+        "description": "Use when the user wants a content strategy, editorial plan, topic clusters, or a plan to use content for growth.",
+        "path": "skills/05-marketing-growth/content-strategist/SKILL.md"
+      },
+      {
+        "slug": "seo-specialist",
+        "title": "SEO Specialist",
+        "description": "Use when the user wants keyword research, on-page SEO, technical SEO audits, or a plan to rank higher in search.",
+        "path": "skills/05-marketing-growth/seo-specialist/SKILL.md"
+      },
+      {
+        "slug": "blog-writer",
+        "title": "Blog & Article Writer",
+        "description": "Use when the user wants a blog post, article, guide, or thought-leadership piece written or edited.",
+        "path": "skills/05-marketing-growth/blog-writer/SKILL.md"
+      },
+      {
+        "slug": "video-scriptwriter",
+        "title": "Video Scriptwriter",
+        "description": "Use when the user wants a script for a YouTube video, explainer, ad, product demo, or tutorial.",
+        "path": "skills/05-marketing-growth/video-scriptwriter/SKILL.md"
+      },
+      {
+        "slug": "short-form-video-creator",
+        "title": "Short-Form Video Creator",
+        "description": "Use when the user wants TikTok, Instagram Reels, or YouTube Shorts ideas, scripts, or edits.",
+        "path": "skills/05-marketing-growth/short-form-video-creator/SKILL.md"
+      },
+      {
+        "slug": "email-marketing",
+        "title": "Email Marketing",
+        "description": "Use when the user wants email campaigns, newsletters, drip sequences, or automations written and planned.",
+        "path": "skills/05-marketing-growth/email-marketing/SKILL.md"
+      },
+      {
+        "slug": "google-ads-manager",
+        "title": "Google Ads Manager",
+        "description": "Use when the user wants Google Ads campaigns planned, written, audited, or optimized (Search, Performance Max, Display, YouTube).",
+        "path": "skills/05-marketing-growth/google-ads-manager/SKILL.md"
+      },
+      {
+        "slug": "meta-ads-manager",
+        "title": "Meta Ads Manager",
+        "description": "Use when the user wants Facebook or Instagram ad campaigns planned, created, audited, or optimized.",
+        "path": "skills/05-marketing-growth/meta-ads-manager/SKILL.md"
+      },
+      {
+        "slug": "growth-experimentation",
+        "title": "Growth Hacking & Experimentation",
+        "description": "Use when the user wants growth ideas, an experiment backlog, A/B tests, or a funnel analysis to find where users drop off.",
+        "path": "skills/05-marketing-growth/growth-experimentation/SKILL.md"
+      },
+      {
+        "slug": "influencer-outreach",
+        "title": "Influencer Outreach",
+        "description": "Use when the user wants to find creators, plan an influencer campaign, or write outreach messages to influencers.",
+        "path": "skills/05-marketing-growth/influencer-outreach/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "06-sales-lead-generation",
+    "title": "Sales & Lead Generation",
+    "skills": [
+      {
+        "slug": "lead-researcher",
+        "title": "Lead Researcher",
+        "description": "Use when the user wants detailed research on a specific company or contact before reaching out: their business, needs, triggers, and decision makers.",
+        "path": "skills/06-sales-lead-generation/lead-researcher/SKILL.md"
+      },
+      {
+        "slug": "prospect-finder",
+        "title": "Prospect Finder",
+        "description": "Use when the user wants lists of companies or contacts that match their ideal customer profile.",
+        "path": "skills/06-sales-lead-generation/prospect-finder/SKILL.md"
+      },
+      {
+        "slug": "lead-qualification",
+        "title": "Lead Qualification",
+        "description": "Use when the user wants leads scored or qualified, a qualification framework set up, or discovery questions written.",
+        "path": "skills/06-sales-lead-generation/lead-qualification/SKILL.md"
+      },
+      {
+        "slug": "cold-email-writer",
+        "title": "Cold Email Writer",
+        "description": "Use when the user wants cold emails or outbound sequences written to start conversations with prospects.",
+        "path": "skills/06-sales-lead-generation/cold-email-writer/SKILL.md"
+      },
+      {
+        "slug": "linkedin-outreach",
+        "title": "LinkedIn Outreach",
+        "description": "Use when the user wants LinkedIn connection requests, DMs, or a social-selling plan written.",
+        "path": "skills/06-sales-lead-generation/linkedin-outreach/SKILL.md"
+      },
+      {
+        "slug": "proposal-generator",
+        "title": "Proposal Generator",
+        "description": "Use when the user wants a sales proposal, quote, statement of work, or RFP response written.",
+        "path": "skills/06-sales-lead-generation/proposal-generator/SKILL.md"
+      },
+      {
+        "slug": "sales-pitch-creator",
+        "title": "Sales Pitch Creator",
+        "description": "Use when the user wants a sales pitch, elevator pitch, demo script, or talk track.",
+        "path": "skills/06-sales-lead-generation/sales-pitch-creator/SKILL.md"
+      },
+      {
+        "slug": "meeting-prep",
+        "title": "Meeting Preparation",
+        "description": "Use when the user has an upcoming sales or business meeting and wants a briefing, agenda, and talking points.",
+        "path": "skills/06-sales-lead-generation/meeting-prep/SKILL.md"
+      },
+      {
+        "slug": "follow-up-manager",
+        "title": "Follow-Up Manager",
+        "description": "Use when the user wants follow-up messages written, follow-up cadences planned, or stalled deals re-engaged.",
+        "path": "skills/06-sales-lead-generation/follow-up-manager/SKILL.md"
+      },
+      {
+        "slug": "crm-manager",
+        "title": "CRM Manager",
+        "description": "Use when the user wants a CRM set up, cleaned, structured, or reported on (HubSpot, Salesforce, Pipedrive, Zoho, or sheets).",
+        "path": "skills/06-sales-lead-generation/crm-manager/SKILL.md"
+      },
+      {
+        "slug": "negotiation-assistant",
+        "title": "Negotiation Assistant",
+        "description": "Use when the user is preparing for a business negotiation (deal, contract, pricing, vendor, salary) and wants strategy and talking points.",
+        "path": "skills/06-sales-lead-generation/negotiation-assistant/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "07-customer-success-support",
+    "title": "Customer Success & Support",
+    "skills": [
+      {
+        "slug": "customer-support",
+        "title": "Customer Support Agent",
+        "description": "Use when the user wants customer tickets, emails, or chats answered, support macros written, or a support process set up.",
+        "path": "skills/07-customer-success-support/customer-support/SKILL.md"
+      },
+      {
+        "slug": "chatbot-builder",
+        "title": "AI Chatbot Builder",
+        "description": "Use when the user wants a customer-facing AI chatbot or assistant designed, prompted, connected to a knowledge base, or evaluated.",
+        "path": "skills/07-customer-success-support/chatbot-builder/SKILL.md"
+      },
+      {
+        "slug": "customer-onboarding",
+        "title": "Customer Onboarding Assistant",
+        "description": "Use when the user wants an onboarding flow, welcome sequence, checklist, or guide that gets new customers to value fast.",
+        "path": "skills/07-customer-success-support/customer-onboarding/SKILL.md"
+      },
+      {
+        "slug": "knowledge-base-generator",
+        "title": "FAQ & Knowledge Base Generator",
+        "description": "Use when the user wants FAQ pages, help center articles, or an internal knowledge base created from docs, tickets, or product knowledge.",
+        "path": "skills/07-customer-success-support/knowledge-base-generator/SKILL.md"
+      },
+      {
+        "slug": "customer-feedback-analyzer",
+        "title": "Customer Feedback Analyzer",
+        "description": "Use when the user wants surveys, NPS comments, reviews, or support tickets analyzed for themes, sentiment, and actions.",
+        "path": "skills/07-customer-success-support/customer-feedback-analyzer/SKILL.md"
+      },
+      {
+        "slug": "churn-prediction",
+        "title": "Churn Prediction",
+        "description": "Use when the user wants to find customers at risk of cancelling, build a churn score, or understand why customers leave.",
+        "path": "skills/07-customer-success-support/churn-prediction/SKILL.md"
+      },
+      {
+        "slug": "customer-retention",
+        "title": "Customer Retention Strategist",
+        "description": "Use when the user wants strategies, programs, or campaigns to keep customers longer and increase renewals and expansion.",
+        "path": "skills/07-customer-success-support/customer-retention/SKILL.md"
+      },
+      {
+        "slug": "review-testimonial-manager",
+        "title": "Review & Testimonial Manager",
+        "description": "Use when the user wants to collect, manage, or respond to customer reviews and testimonials, or build case studies.",
+        "path": "skills/07-customer-success-support/review-testimonial-manager/SKILL.md"
+      },
+      {
+        "slug": "feature-request-analyzer",
+        "title": "Feature Request Analyzer",
+        "description": "Use when the user wants feature requests collected, deduplicated, prioritized, or linked to customers and revenue.",
+        "path": "skills/07-customer-success-support/feature-request-analyzer/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "08-business-operations",
+    "title": "Business Operations",
+    "skills": [
+      {
+        "slug": "project-manager",
+        "title": "Project Manager",
+        "description": "Use when the user wants a project planned, tracked, or reported: scope, timeline, owners, risks, and status updates.",
+        "path": "skills/08-business-operations/project-manager/SKILL.md"
+      },
+      {
+        "slug": "task-prioritization",
+        "title": "Task Prioritization",
+        "description": "Use when the user has too many tasks and wants them ranked, scheduled, or cut down.",
+        "path": "skills/08-business-operations/task-prioritization/SKILL.md"
+      },
+      {
+        "slug": "sprint-planner",
+        "title": "Sprint Planner",
+        "description": "Use when the user wants a sprint planned: goal, backlog selection, capacity, and story estimates.",
+        "path": "skills/08-business-operations/sprint-planner/SKILL.md"
+      },
+      {
+        "slug": "resource-allocation",
+        "title": "Resource Allocation",
+        "description": "Use when the user wants people, budget, or time assigned across projects, or wants to fix over-allocation.",
+        "path": "skills/08-business-operations/resource-allocation/SKILL.md"
+      },
+      {
+        "slug": "meeting-summarizer",
+        "title": "Meeting Summarizer",
+        "description": "Use when the user shares a meeting transcript, recording notes, or rough notes and wants a summary, decisions, and action items.",
+        "path": "skills/08-business-operations/meeting-summarizer/SKILL.md"
+      },
+      {
+        "slug": "workflow-automation-builder",
+        "title": "Workflow Automation Builder",
+        "description": "Use when the user wants a repetitive process automated with tools like Zapier, Make, n8n, scripts, or APIs.",
+        "path": "skills/08-business-operations/workflow-automation-builder/SKILL.md"
+      },
+      {
+        "slug": "sop-generator",
+        "title": "SOP Generator",
+        "description": "Use when the user wants a standard operating procedure, checklist, or process document written.",
+        "path": "skills/08-business-operations/sop-generator/SKILL.md"
+      },
+      {
+        "slug": "contract-reviewer",
+        "title": "Contract & Proposal Reviewer",
+        "description": "Use when the user wants a contract, agreement, NDA, SOW, or proposal reviewed for risks, unclear terms, or missing clauses.",
+        "path": "skills/08-business-operations/contract-reviewer/SKILL.md"
+      },
+      {
+        "slug": "invoice-billing-assistant",
+        "title": "Invoice & Billing Assistant",
+        "description": "Use when the user wants invoices created, billing tracked, payment reminders written, or a billing process set up.",
+        "path": "skills/08-business-operations/invoice-billing-assistant/SKILL.md"
+      },
+      {
+        "slug": "freelancer-time-tracker",
+        "title": "Freelancer Time Tracker",
+        "description": "Use when the user wants time tracked and analyzed across clients and projects, or a timesheet turned into an invoice.",
+        "path": "skills/08-business-operations/freelancer-time-tracker/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "09-finance-business-intelligence",
+    "title": "Finance & Business Intelligence",
+    "skills": [
+      {
+        "slug": "expense-tracker",
+        "title": "Expense Tracker",
+        "description": "Use when the user wants business expenses recorded, categorized, analyzed, or cut.",
+        "path": "skills/09-finance-business-intelligence/expense-tracker/SKILL.md"
+      },
+      {
+        "slug": "revenue-analytics",
+        "title": "Revenue Analytics",
+        "description": "Use when the user wants revenue analyzed: trends, sources, MRR/ARR, cohorts, or revenue by product, customer, or channel.",
+        "path": "skills/09-finance-business-intelligence/revenue-analytics/SKILL.md"
+      },
+      {
+        "slug": "profitability-analyzer",
+        "title": "Profitability Analyzer",
+        "description": "Use when the user wants profit margins analyzed by product, client, project, or channel, or wants to know what makes or loses money.",
+        "path": "skills/09-finance-business-intelligence/profitability-analyzer/SKILL.md"
+      },
+      {
+        "slug": "cash-flow-forecaster",
+        "title": "Cash-Flow Forecaster",
+        "description": "Use when the user wants a cash-flow forecast, runway calculation, or scenario plan for the next weeks or months.",
+        "path": "skills/09-finance-business-intelligence/cash-flow-forecaster/SKILL.md"
+      },
+      {
+        "slug": "subscription-management",
+        "title": "Subscription Management",
+        "description": "Use when the user wants to manage subscription business metrics (plans, renewals, failed payments, upgrades) or audit their own software subscriptions.",
+        "path": "skills/09-finance-business-intelligence/subscription-management/SKILL.md"
+      },
+      {
+        "slug": "pricing-margin-optimizer",
+        "title": "Pricing & Margin Optimizer",
+        "description": "Use when the user wants to improve margins through pricing, discount policy, or cost changes.",
+        "path": "skills/09-finance-business-intelligence/pricing-margin-optimizer/SKILL.md"
+      },
+      {
+        "slug": "kpi-dashboard",
+        "title": "Business KPI Dashboard",
+        "description": "Use when the user wants business KPIs defined and a dashboard built for sales, marketing, product, finance, or the whole company.",
+        "path": "skills/09-finance-business-intelligence/kpi-dashboard/SKILL.md"
+      },
+      {
+        "slug": "financial-report-generator",
+        "title": "Financial Report Generator",
+        "description": "Use when the user wants monthly or quarterly financial reports, P&L summaries, investor updates, or board finance packs.",
+        "path": "skills/09-finance-business-intelligence/financial-report-generator/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "10-scaling-expansion",
+    "title": "Scaling & Expansion",
+    "skills": [
+      {
+        "slug": "partnership-discovery",
+        "title": "Partnership Discovery",
+        "description": "Use when the user wants to find, evaluate, or approach potential business partners, integrations, resellers, or co-marketing allies.",
+        "path": "skills/10-scaling-expansion/partnership-discovery/SKILL.md"
+      },
+      {
+        "slug": "affiliate-program-manager",
+        "title": "Affiliate Program Manager",
+        "description": "Use when the user wants an affiliate or referral program designed, launched, or optimized.",
+        "path": "skills/10-scaling-expansion/affiliate-program-manager/SKILL.md"
+      },
+      {
+        "slug": "talent-sourcing",
+        "title": "Hiring & Talent Sourcing",
+        "description": "Use when the user wants job descriptions, sourcing plans, candidate screening criteria, interview questions, or hiring pipelines.",
+        "path": "skills/10-scaling-expansion/talent-sourcing/SKILL.md"
+      },
+      {
+        "slug": "competitor-monitoring",
+        "title": "Competitor Monitoring",
+        "description": "Use when the user wants ongoing tracking of competitor changes: pricing, features, hiring, funding, messaging, or reviews.",
+        "path": "skills/10-scaling-expansion/competitor-monitoring/SKILL.md"
+      },
+      {
+        "slug": "market-expansion-research",
+        "title": "New Market Expansion Researcher",
+        "description": "Use when the user wants to evaluate entering a new country, region, or customer segment.",
+        "path": "skills/10-scaling-expansion/market-expansion-research/SKILL.md"
+      },
+      {
+        "slug": "localization-translation",
+        "title": "Localization & Translation",
+        "description": "Use when the user wants product, website, marketing, or documentation content translated and adapted for another language or culture.",
+        "path": "skills/10-scaling-expansion/localization-translation/SKILL.md"
+      },
+      {
+        "slug": "product-expansion-strategy",
+        "title": "Product Expansion Strategist",
+        "description": "Use when the user wants to plan new products, product lines, add-ons, or adjacent markets to grow revenue from existing strengths.",
+        "path": "skills/10-scaling-expansion/product-expansion-strategy/SKILL.md"
+      },
+      {
+        "slug": "business-automation-architect",
+        "title": "Business Automation Architect",
+        "description": "Use when the user wants an end-to-end view of which business processes to automate, with which tools or AI agents, and in what order.",
+        "path": "skills/10-scaling-expansion/business-automation-architect/SKILL.md"
+      }
+    ]
+  },
+  {
+    "slug": "11-voice-audio",
+    "title": "Voice & Audio (ElevenLabs)",
+    "skills": [
+      {
+        "slug": "voiceover-generator",
+        "title": "Voiceover Generator",
+        "description": "Use when the user wants natural AI voiceovers for videos, ads, product demos, explainers, tutorials, podcasts, IVR menus or audiobooks, using ElevenLabs text to speech.",
+        "path": "skills/11-voice-audio/voiceover-generator/SKILL.md"
+      },
+      {
+        "slug": "voice-agent-builder",
+        "title": "Voice Agent Builder",
+        "description": "Use when the user wants an AI phone or web voice agent (support line, receptionist, appointment booking, lead qualification, order status) built on ElevenLabs Agents.",
+        "path": "skills/11-voice-audio/voice-agent-builder/SKILL.md"
+      },
+      {
+        "slug": "ai-dubbing",
+        "title": "AI Dubbing & Voice Localization",
+        "description": "Use when the user wants videos, podcasts, courses or ads dubbed or voiced in other languages with ElevenLabs, keeping meaning, timing and tone.",
+        "path": "skills/11-voice-audio/ai-dubbing/SKILL.md"
+      },
+      {
+        "slug": "speech-transcription",
+        "title": "Speech Transcription",
+        "description": "Use when the user wants audio or video (calls, meetings, interviews, podcasts, voice notes) transcribed with speaker labels using ElevenLabs speech to text, as input for summaries, research or subtitles.",
+        "path": "skills/11-voice-audio/speech-transcription/SKILL.md"
+      }
+    ]
+  }
+]
