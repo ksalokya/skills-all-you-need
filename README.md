@@ -8,6 +8,7 @@
   <img alt="workflows: 8" src="https://img.shields.io/badge/workflows-8-1E8A5A?style=for-the-badge">
   <img alt="built for: Claude Code" src="https://img.shields.io/badge/built%20for-Claude%20Code-D4D9E0?style=for-the-badge">
   <img alt="voice: ElevenLabs" src="https://img.shields.io/badge/voice-ElevenLabs-000000?style=for-the-badge">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-B4541C?style=for-the-badge">
   <img alt="python: 3.9+ no deps" src="https://img.shields.io/badge/python-3.9+%20no%20deps-5B6B80?style=for-the-badge&logo=python&logoColor=white">
 </p>
 
@@ -16,7 +17,7 @@
   <a href="#-how-it-works"><b>How it works</b></a> &nbsp;|&nbsp;
   <a href="#-workflows"><b>Workflows</b></a> &nbsp;|&nbsp;
   <a href="#-skill-catalog"><b>All 102 skills</b></a> &nbsp;|&nbsp;
-  <a href="docs/index.html"><b>Landing page</b></a>
+  <a href="https://ksalokya.github.io/skills-all-you-need/"><b>Landing page</b></a>
 </p>
 
 <br>
@@ -192,7 +193,7 @@ Voice cloning and AI phone calls always need your approval. Setup: [docs/INTEGRA
 
 ## 📦 Skill catalog
 
-102 skills in 11 areas. Click an area to open it. Prefer searching? Open the [landing page](docs/index.html).
+102 skills in 11 areas. Click an area to open it. Prefer searching? Open the [landing page](https://ksalokya.github.io/skills-all-you-need/).
 
 <!-- catalog:start -->
 <details>
@@ -386,7 +387,7 @@ agents/*.md                      17 Claude Code subagents
 orchestration/                   the engine: aos, dashboard (aos ui), workflows, triggers, guard
 tests/                           engine, skill script and repo consistency tests
 .claude/                         slash commands, hooks, and links so Claude Code finds everything
-docs/index.html                  landing page (enable GitHub Pages from /docs to host it)
+docs/                            website: landing page and aos walkthrough (GitHub Pages)
 assets/                          README graphics
 scripts/install.sh               install globally or into another project
 workspace/                       your business data, created by `aos init`, never committed
@@ -398,4 +399,8 @@ workspace/                       your business data, created by `aos init`, neve
 
 Security skills only scan code and systems you own. Sales and marketing skills follow anti-spam, privacy and ad-platform rules. Finance and contract skills give analysis, not professional advice. Voice skills use only stock, designed or consented voices. When you use the agent team, nothing is deployed, published, sent, called or paid for without your approval.
 
-<p align="center"><sub>Built for <a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a></sub></p>
+## 📄 License
+
+[MIT](LICENSE) © 2026 [ksalokya](https://github.com/ksalokya). Use it, change it and ship it, for free or commercially. Just keep the copyright notice and give credit with a link back to [this repo](https://github.com/ksalokya/skills-all-you-need).
+
+<p align="center"><sub>Made by <a href="https://github.com/ksalokya">ksalokya</a> · Built for <a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a></sub></p>
