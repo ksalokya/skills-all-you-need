@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How aos works: Skills All You Need</title>
+<meta name="description" content="An interactive walkthrough of the aos engine: watch the agent team launch a small app step by step, approve or reject at each gate, and see how the guard and workspace files work.">
+<meta name="claude:search" content="An interactive flow diagram of the aos orchestration engine running a product-launch workflow for a small sample app. Step through the run, watch agents hand work to each other, and approve or reject at the human gates. Also shows a step's life cycle, the approval guard and where files are kept. A workflow explainer, pipeline diagram or DAG walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF1F4,#0F1726);--ink:light-dark(#16233A,#E7ECF3);--soft:light-dark(#5B6B80,#9AA8BC);
+--sea:light-dark(#DDF1E7,#173A2C);--brown:light-dark(#B4541C,#F0A06A);--onb:light-dark(#fff,#1a0f05);
+--mag:light-dark(#2F5BEA,#7C9BFF);--magt:light-dark(#DCE5FD,#1F2E57);--grn:light-dark(#1E8A5A,#4CC48B);--red:light-dark(#C8344B,#FF7A8A);--line:light-dark(#CBD3DD,#2A3853);
+--panel:light-dark(#fff,#16213A);--term:#0F1726;--termink:#E7ECF3;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em}
+h1{font-weight:800;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--soft)}
+code,pre{font-family:var(--mono);font-size:14px}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+a{color:var(--mag)}
+header.band{padding-bottom:12px}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.dia svg{width:100%;height:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--soft);margin-top:10px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:18px;height:12px;border-radius:3px;display:inline-block;border:2px solid var(--line)}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.5vw,28px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#13242e14,#0006)}
+@media(min-width:901px){.panel{position:sticky;top:76px}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:8px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:13px;background:var(--sea);color:var(--ink)}
+.pill.wait{background:var(--brown);color:var(--onb)}.pill.fail{background:var(--red);color:#fff}
+.who{font-size:14px;color:var(--soft);margin-bottom:10px}
+.term{background:var(--term);color:var(--termink);border-radius:10px;padding:12px 14px;margin:12px 0;line-height:1.5;white-space:pre}
+.term .c{color:#8fb0bc}
+.files{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.files li{padding:3px 0}.files li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--brown);margin-right:8px;vertical-align:1px}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:16px 0 14px;overflow:hidden}
+.prog b{display:block;height:100%;background:var(--mag);transition:width .3s}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+button{font:600 16px var(--body);min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}
+button.ok{background:var(--brown);border-color:var(--brown);color:var(--onb)}
+button.no{border-color:var(--mag);color:var(--mag)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.hint{font-size:13px;color:var(--soft);margin-top:10px}
+/* diagram */
+.n rect{stroke-width:2;transition:fill .25s,stroke .25s}
+.n text{font:600 13px var(--body);fill:var(--ink)}
+.P rect{fill:var(--bg);stroke:var(--line)}.P text{fill:var(--soft)}
+.R rect{fill:var(--bg);stroke:var(--mag);stroke-dasharray:5 4}
+.W rect{fill:var(--magt);stroke:var(--mag);stroke-width:3}
+.A rect{fill:var(--brown);stroke:var(--brown)}.A text{fill:var(--onb)}
+.D rect{fill:var(--sea);stroke:var(--grn)}
+.F rect{fill:var(--red);stroke:var(--red)}.F text{fill:#fff}
+.X rect{fill:var(--bg);stroke:var(--brown);stroke-dasharray:3 3}
+.cur rect{filter:drop-shadow(0 0 6px var(--mag))}
+.gate rect{fill:var(--panel);stroke:var(--brown);stroke-width:1.5}
+.gate text{font:600 11px var(--body);fill:var(--brown)}
+.e{fill:none;stroke:var(--line);stroke-width:1.6}
+.e.live{stroke:var(--mag);stroke-width:2.4}
+.rw{fill:none;stroke:var(--red);stroke-width:1.6;stroke-dasharray:5 5;opacity:.35}
+.rw.on{opacity:1;stroke-width:2.6}
+.lbl{font:600 11px var(--body);fill:var(--red)}
+.tk{font:600 12px var(--body);fill:var(--soft)}
+/* lower sections */
+.alt{background:var(--panel)}
+.alt .panel{background:var(--bg)}
+.fig svg{width:100%;height:auto;display:block;color:var(--ink)}
+.fig{margin:18px 0 0}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px;max-width:80ch}
+.box{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
+.box.b{fill:var(--brown);stroke:var(--brown)}.box.d{fill:var(--sea);stroke:var(--grn)}.box.m{fill:var(--red);stroke:var(--red)}
+.t{font:600 13px var(--body);fill:currentColor}.t.w{fill:#fff}.t.ob{fill:var(--onb)}
+.s{font:400 12px var(--body);fill:currentColor;opacity:.75}
+.ar{fill:none;stroke:currentColor;stroke-width:1.5}
+.ar.m{stroke:var(--red)}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 28px;margin-top:14px}
+@media(max-width:700px){.tree{grid-template-columns:minmax(0,1fr)}}
+.tree div{padding:12px 0;border-top:2px solid var(--line)}
+.tree code{font-weight:600;color:var(--brown)}
+footer{font-size:14px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;min-height:60px;padding:8px max(5vw,16px)}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:24px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--mag);display:inline-block;box-shadow:16px 0 0 -3px #1E8A5A}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--soft);text-decoration:none;font-size:15px}
+nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Main"><div class="in">
+  <a class="brand" href="index.html"><i aria-hidden="true"></i>Skills All You Need</a>
+  <ul>
+    <li><a href="index.html#how">How it works</a></li>
+    <li><a href="aos-flow.html" aria-current="page">Inside aos</a></li>
+    <li><a href="index.html#workflows">Workflows</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#start">Get started</a></li>
+  </ul>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<h1>How aos launches a small app</h1>
+<p class="lede">Follow the agent team as it takes one goal, “launch Streakly, a small habit-tracker web app”, through the <code>product-launch</code> workflow. Step through the run, and approve or reject at each gate, the way you would in real life.</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap stage">
+  <div class="dia">
+    <svg id="dag" viewBox="0 0 620 780" role="img" aria-label="The 17 steps of the product-launch workflow as a top-to-bottom graph. Arrows show which steps must finish first; pills mark steps that wait for your approval."></svg>
+    <div class="key">
+      <span><i style="background:var(--bg)"></i>waiting</span>
+      <span><i style="border-color:var(--mag);border-style:dashed"></i>ready</span>
+      <span><i style="background:var(--magt);border-color:var(--mag)"></i>working</span>
+      <span><i style="background:var(--brown);border-color:var(--brown)"></i>needs you</span>
+      <span><i style="background:var(--sea);border-color:var(--grn)"></i>done</span>
+      <span><i style="background:var(--red);border-color:var(--red)"></i>failed, sent back</span>
+    </div>
+    <p class="hint">Sample run: Streakly, its budget and the review findings are made up to show the mechanics.</p>
+  </div>
+
+  <aside class="panel" aria-live="polite">
+    <div class="meta"><span id="cnt"></span><span id="st" class="pill"></span></div>
+    <h3 id="ttl"></h3>
+    <div class="who" id="who"></div>
+    <div id="say"></div>
+    <pre class="term" id="cmd"></pre>
+    <div id="fw"></div>
+    <div class="prog"><b id="bar"></b></div>
+    <div class="ctl" id="ctl"></div>
+    <p class="hint">Keyboard: ← back, → next.</p>
+  </aside>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Every step follows the same life cycle</h2>
+<p>A step waits until all the steps in its <code>after</code> list are done. Pills on the graph above are the human gates. A <b>before</b> gate stops the step from starting, an <b>after</b> gate stops it from finishing. A failed check sends the work back to the steps named in <code>on_fail</code>, at most <code>max_loops</code> times (3 here) before you are asked to decide.</p>
+<figure class="fig"><div class="scroll">
+<svg viewBox="0 -24 960 320" role="img" aria-label="Step life cycle: pending, then optional approval before, in progress, handoff; pass goes through optional approval after to done; fail goes back to the on_fail steps or, past the loop limit, to failed." style="min-width:720px">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker></defs>
+<rect class="box" x="10" y="60" width="110" height="44" rx="8"/><text class="t" x="65" y="87" text-anchor="middle">pending</text>
+<rect class="box b" x="160" y="60" width="140" height="44" rx="8"/><text class="t ob" x="230" y="80" text-anchor="middle">needs approval</text><text class="t ob" x="230" y="96" text-anchor="middle" style="font-size:11px">gate: before</text>
+<rect class="box" x="340" y="60" width="120" height="44" rx="8"/><text class="t" x="400" y="87" text-anchor="middle">in progress</text>
+<rect class="box" x="500" y="60" width="110" height="44" rx="8"/><text class="t" x="555" y="87" text-anchor="middle">handoff</text>
+<rect class="box b" x="660" y="20" width="140" height="44" rx="8"/><text class="t ob" x="730" y="40" text-anchor="middle">needs approval</text><text class="t ob" x="730" y="56" text-anchor="middle" style="font-size:11px">gate: after</text>
+<rect class="box d" x="840" y="20" width="100" height="44" rx="8"/><text class="t" x="890" y="47" text-anchor="middle">done</text>
+<rect class="box m" x="660" y="150" width="140" height="44" rx="8"/><text class="t w" x="730" y="170" text-anchor="middle">rework</text><text class="t w" x="730" y="186" text-anchor="middle" style="font-size:11px">attempts &lt; max_loops</text>
+<rect class="box" x="840" y="150" width="100" height="44" rx="8"/><text class="t" x="890" y="170" text-anchor="middle">failed</text><text class="s" x="890" y="186" text-anchor="middle">you decide</text>
+<rect class="box" x="160" y="200" width="140" height="44" rx="8"/><text class="t" x="230" y="227" text-anchor="middle">rejected</text>
+<path class="ar" d="M120 82H158" marker-end="url(#a1)"/><path class="ar" d="M300 82H338" marker-end="url(#a1)"/><text class="s" x="320" y="122" text-anchor="middle">approve</text>
+<path class="ar" d="M65 60V30H400V58" marker-end="url(#a1)"/><text class="s" x="230" y="24" text-anchor="middle">no gate: aos next → aos start</text>
+<path class="ar" d="M230 104V198" marker-end="url(#a1)"/><text class="s" x="238" y="160">reject</text>
+<path class="ar" d="M460 82H498" marker-end="url(#a1)"/>
+<path class="ar" d="M610 74C632 74 636 42 658 42" marker-end="url(#a1)"/><text class="s" x="622" y="36">pass</text>
+<path class="ar" d="M800 42H838" marker-end="url(#a1)"/><text class="s" x="819" y="14" text-anchor="middle">approve</text>
+<path class="ar" d="M610 92C632 92 636 172 658 172" marker-end="url(#a1)"/><text class="s" x="640" y="130">fail</text>
+<path class="ar" d="M555 104V236H890V196" marker-end="url(#a1)"/><text class="s" x="880" y="230" text-anchor="end">limit hit, or no on_fail</text>
+<path class="ar m" d="M730 194V284H65V106" marker-end="url(#a2)"/><text class="lbl" x="400" y="276" text-anchor="middle">on_fail steps (and everything after them) go back to pending, with the failure notes</text>
+<path class="ar m" d="M690 20V0H412V58" marker-end="url(#a2)"/><text class="lbl" x="550" y="-6" text-anchor="middle">reject after → redo with your reason</text>
+</svg></div>
+<figcaption>Statuses as aos stores them in <code>run.json</code>: pending, needs_approval, in_progress, done, failed, rejected, skipped. A pause (<code>aos pause</code>, for example when a usage quota runs out) puts in-progress steps back to pending.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The guard checks every tool call before it runs</h2>
+<p>Approvals only matter if they can’t be skipped. <code>.claude/settings.json</code> registers a Claude Code PreToolUse hook that runs <code>aos hook guard</code> before every Bash and MCP call. It matches the call against the rules in <code>orchestration/guard.json</code>.</p>
+<figure class="fig"><div class="scroll">
+<svg viewBox="0 0 960 190" role="img" aria-label="Guard flow: a tool call goes to the PreToolUse hook; if no rule matches it runs; if a rule matches and its scope is granted it runs; otherwise it is blocked and Claude must ask you." style="min-width:720px">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect class="box" x="10" y="50" width="150" height="54" rx="8"/><text class="t" x="85" y="74" text-anchor="middle">Bash or MCP call</text><text class="s" x="85" y="92" text-anchor="middle">git push origin main</text>
+<rect class="box" x="200" y="50" width="150" height="54" rx="8"/><text class="t" x="275" y="74" text-anchor="middle">aos hook guard</text><text class="s" x="275" y="92" text-anchor="middle">PreToolUse hook</text>
+<rect class="box" x="390" y="50" width="160" height="54" rx="8"/><text class="t" x="470" y="74" text-anchor="middle">matches a rule?</text><text class="s" x="470" y="92" text-anchor="middle">guard.json → scope</text>
+<rect class="box" x="600" y="50" width="160" height="54" rx="8"/><text class="t" x="680" y="74" text-anchor="middle">scope granted?</text><text class="s" x="680" y="92" text-anchor="middle">approvals/grants.json</text>
+<rect class="box d" x="810" y="10" width="140" height="44" rx="8"/><text class="t" x="880" y="37" text-anchor="middle">runs</text>
+<rect class="box m" x="810" y="110" width="140" height="54" rx="8"/><text class="t w" x="880" y="134" text-anchor="middle">blocked</text><text class="t w" x="880" y="152" text-anchor="middle" style="font-size:11px">Claude stops and asks</text>
+<path class="ar" d="M160 77H198" marker-end="url(#a3)"/><path class="ar" d="M350 77H388" marker-end="url(#a3)"/>
+<path class="ar" d="M550 77H598" marker-end="url(#a3)"/><text class="s" x="574" y="70" text-anchor="middle">yes</text>
+<path class="ar" d="M470 50V32H808" marker-end="url(#a3)"/><text class="s" x="600" y="26" text-anchor="middle">no rule matches</text>
+<path class="ar" d="M760 66C785 66 785 32 808 32" marker-end="url(#a3)"/><text class="s" x="768" y="46">yes</text>
+<path class="ar" d="M760 88C785 88 785 137 808 137" marker-end="url(#a3)"/><text class="s" x="768" y="126">no</text>
+</svg></div>
+<figcaption>A grant lasts a few hours (4 by default when it comes from an approval). The guard only runs once <code>workspace/</code> exists; <code>AOS_GUARD=off</code> turns it off for one session.</figcaption>
+</figure>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Scope</th><th>What it blocks</th><th>How it gets granted</th></tr></thead>
+<tbody id="gt"></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Everything is plain files in workspace/</h2>
+<p>There is no database and no server. <code>aos</code> is one Python file using only the standard library, and every agent shares state by reading and writing these files. <code>workspace/</code> is git-ignored because it holds your business data.</p>
+<div class="tree" id="tree"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><a href="index.html">← Back to Skills All You Need</a></p>
+<p>Source: <a href="https://github.com/ksalokya/skills-all-you-need">ksalokya/skills-all-you-need</a>, <code>orchestration/bin/aos</code> and <code>orchestration/workflows/product-launch.json</code>. To watch a real run, use <code>aos ui</code> (or <code>aos ui --demo</code> for a sample launch).</p>
+</div></footer>
+
+<script>
+{
+const RUN = '20261223-101500-product-launch';
+const P = 'workspace/projects/streakly';
+const X = {L:120, M:220, R:320, G:510}, W = 170, H = 36, Y = r => 24 + r * 58;
+const S = [
+ ['brief','Brief','founder-agent','M',0,[],'after'],
+ ['research','Research','research-agent','M',1,['brief']],
+ ['prd','PRD','product-agent','M',2,['research'],'after'],
+ ['design','Design','design-agent','M',3,['prd'],'after'],
+ ['launch-campaign','Launch campaign','growth-agent','G',3,['prd','research'],'after'],
+ ['tickets','Tickets','engineering-lead-agent','M',4,['design']],
+ ['build-backend','Build backend','backend-dev-agent','L',5,['tickets']],
+ ['build-frontend','Build frontend','frontend-dev-agent','R',5,['tickets']],
+ ['review','Code review','reviewer-agent','M',6,['build-backend','build-frontend']],
+ ['qa','QA','qa-agent','L',7,['review']],
+ ['security','Security','security-agent','R',7,['review']],
+ ['release','Release','release-agent','M',8,['qa','security'],'before'],
+ ['social','Social','social-media-agent','L',9,['launch-campaign','release'],'before'],
+ ['sales','Sales','sales-agent','R',9,['launch-campaign','release'],'before'],
+ ['analytics','Analytics','analytics-agent','M',10,['social','sales']],
+ ['finance','Finance','finance-agent','M',11,['analytics']],
+ ['retro','Retro','founder-agent','M',12,['finance']]
+].map(([id,label,agent,col,row,after,gate]) => ({id,label,agent,x:X[col],y:Y(row),after,gate}));
+const byId = Object.fromEntries(S.map(s => [s.id, s]));
+
+const EV0 = [
+ {t:'You ask for a launch', who:'you → founder-agent',
+  say:'Typing <code>/orchestrate</code> makes Claude the founder agent. It creates the workspace, then reads the shared memory. Every memory file still says TODO, so it asks you up to six short questions (goal, budget, deadline, customer, brand voice, stack) and writes your answers into <code>workspace/context/</code>.',
+  cmd:['/orchestrate "Launch Streakly, a small habit-tracker web app"','aos init','aos context','# goals.md (NOT FILLED IN YET) ... → interview → files filled'],
+  files:['workspace/context/goals.md, product.md, client.md, brand.md, tech-stack.md'], set:{}},
+ {t:'The run starts', who:'founder-agent',
+  say:'The founder picks the <code>product-launch</code> workflow. aos copies its 17 steps into a run file, all pending, and makes a project folder. <code>aos next</code> returns only the steps whose <code>after</code> list is finished, which at the start is just the brief.',
+  cmd:['aos run product-launch --goal "Launch Streakly" --project streakly','aos next','# ready: brief (founder-agent)'],
+  files:[`workspace/runs/${RUN}/run.json`, `${P}/README.md`], set:{brief:'R'}},
+ {t:'The brief waits for you', who:'founder-agent',
+  say:'The founder writes a one-page brief and hands it off. The brief has an <b>after</b> gate, so the handoff does not finish it: aos opens an approval request and the run waits for you.',
+  cmd:['aos start brief','aos context --step brief','aos handoff brief --summary-file notes.md \\','    --artifacts workspace/projects/streakly/brief/brief.md','# brief needs approval'],
+  files:[`${P}/brief/brief.md`, `workspace/runs/${RUN}/handoffs/brief.md`, 'workspace/approvals/requests.json'],
+  set:{brief:'A'}, gate:['brief'], kind:'after'},
+ {t:'Research checks the idea', who:'research-agent',
+  say:'Your approval marks the brief done, and research becomes ready. The research agent runs <code>aos context --step research</code>, which gives it the memory files plus the brief’s handoff. It uses the market-research, competitor-analysis, pain-point, market-sizing and pricing skills, and ends with go, adjust or stop. Its report goes into the knowledge base.',
+  cmd:['aos approve brief','aos next            # ready: research','aos start research','aos handoff research --artifacts .../research-report.md'],
+  files:[`${P}/research/research-report.md`, 'workspace/knowledge/index.json'], set:{brief:'D',research:'D',prd:'R'}},
+ {t:'The PRD waits for you', who:'product-agent',
+  say:'The product agent writes the PRD: problem, users, MVP scope, user stories with acceptance criteria, pricing and risks. The PRD is another <b>after</b> gate.',
+  cmd:['aos start prd','aos handoff prd --artifacts .../prd.md','# prd needs approval'],
+  files:[`${P}/prd/prd.md`], set:{prd:'A'}, gate:['prd'], kind:'after'},
+ {t:'Two agents work at once', who:'design-agent + growth-agent',
+  say:'Once the PRD is approved, <code>aos next</code> returns two steps. Design needs only the PRD, and the launch campaign needs the PRD and research. The founder sends both out in parallel. The growth agent prepares positioning, landing page copy, emails and an ad plan while the app is being built, but publishes nothing yet.',
+  cmd:['aos approve prd','aos next','# ready: design (design-agent), launch-campaign (growth-agent)','aos start design; aos start launch-campaign'],
+  files:[], set:{prd:'D',design:'W','launch-campaign':'W'}},
+ {t:'Design and campaign wait for you', who:'design-agent + growth-agent',
+  say:'Both hand off: flows, wireframes and design tokens from design, and a launch plan from growth. Both are <b>after</b> gates, so you review them together.',
+  cmd:['aos handoff design --artifacts .../design-spec.md','aos handoff launch-campaign --artifacts .../launch-plan.md','aos approvals   # 2 pending'],
+  files:[`${P}/design/design-spec.md`, `${P}/launch-campaign/launch-plan.md`], set:{design:'A','launch-campaign':'A'}, gate:['design','launch-campaign'], kind:'after'},
+ {t:'Tickets, then two builders', who:'engineering-lead → backend-dev + frontend-dev',
+  say:'The engineering lead writes a technical design and splits the work into tickets of half a day to two days. Both builders then start in parallel, each on a feature branch with tests. Each one’s context includes every handoff above it: brief, research, PRD, design and tickets.',
+  cmd:['aos approve design; aos approve launch-campaign','aos handoff tickets --artifacts .../tech-design.md,.../tickets.md','aos start build-backend; aos start build-frontend'],
+  files:[`${P}/tickets/tickets.md`], set:{design:'D','launch-campaign':'D',tickets:'D','build-backend':'W','build-frontend':'W'}},
+ {t:'Code goes to review', who:'reviewer-agent',
+  say:'Both builders hand off their build notes. Review needs both of them, so it only becomes ready after the second handoff.',
+  cmd:['aos handoff build-backend --artifacts .../build-notes.md','aos handoff build-frontend --artifacts .../build-notes.md','aos start review'],
+  files:[`${P}/build-backend/build-notes.md`], set:{'build-backend':'D','build-frontend':'D',review:'W'}},
+ {t:'Review fails, work goes back', who:'reviewer-agent',
+  say:'The reviewer finds blocking issues and hands off with <code>--status fail</code>. Review has <code>on_fail: [build-backend, build-frontend]</code>, so aos puts both builders and everything after them back to pending. The review report is attached to them as rework notes. This was attempt 1 of 3. A third failure would stop the run and ask you.',
+  cmd:['aos handoff review --status fail \\','    --summary "POST /api/habits accepts empty names; no test for streak reset"','# review failed -> rework sent to build-backend, build-frontend'],
+  files:[`workspace/runs/${RUN}/handoffs/review.md`], set:{review:'F','build-backend':'R','build-frontend':'R'}, rework:true},
+ {t:'Fixed and approved by review', who:'backend-dev + frontend-dev → reviewer',
+  say:'The builders read the review notes in their context, fix the issues and add the missing tests. The second review passes. QA and security both depend only on review, so they start together.',
+  cmd:['aos start build-backend ... aos handoff build-backend','aos start review; aos handoff review   # pass','aos start qa; aos start security'],
+  files:[`workspace/runs/${RUN}/handoffs/review.attempt1.md`], set:{'build-backend':'D','build-frontend':'D',review:'D',qa:'W',security:'W'}},
+ {t:'Release waits for you first', who:'release-agent',
+  say:'QA tests against the PRD’s acceptance criteria, and security scans code, dependencies and secrets. Both pass. Release has a <b>before</b> gate, so it cannot even start until you say yes. Approving it also grants the <code>deploy</code> permission for 4 hours.',
+  cmd:['aos handoff qa; aos handoff security','aos next','# release needs approval before it starts (grants: deploy)'],
+  files:[`${P}/qa/qa-report.md`, `${P}/security/security-report.md`], set:{qa:'D',security:'D',release:'A'}, gate:['release'], kind:'before'},
+ {t:'The guard lets the deploy through', who:'release-agent',
+  say:'The release agent runs its readiness checklist and pushes to main. Before the command runs, the Claude Code hook calls <code>aos hook guard</code>. The command matches the <code>deploy</code> rule, and because you approved the release the grant is active, so it runs. Without your approval it would be blocked, and Claude would have to stop and ask you.',
+  cmd:['aos approve release','# grants.json: deploy, 4h','git push origin main','# PreToolUse → aos hook guard → rule "deploy" → granted → allowed'],
+  files:['workspace/approvals/grants.json', 'workspace/activity.log'], set:{release:'W'}},
+ {t:'Posting and outreach need you', who:'social-media + sales',
+  say:'Release hands off release notes and a rollback plan. Social and sales both need the launch campaign and the release, and both have <b>before</b> gates. Approving social grants <code>publish</code>, and approving sales grants <code>outreach</code> (sending emails and messages).',
+  cmd:['aos handoff release --artifacts .../release-notes.md','# social, sales need approval before they start'],
+  files:[`${P}/release/release-notes.md`], set:{release:'D',social:'A',sales:'A'}, gate:['social','sales'], kind:'before'},
+ {t:'Launch posts and first prospects', who:'social-media + sales → analytics',
+  say:'Social schedules the launch posts and visuals. Sales builds a prospect list, writes personalised outreach and logs it in the CRM. When a tool such as the CRM is not connected, the agent writes the output to a file instead. Analytics then sets up funnel tracking.',
+  cmd:['aos approve social; aos approve sales','aos handoff social --artifacts .../social-posts.md','aos handoff sales --artifacts .../prospects.csv,.../outreach.md','aos start analytics'],
+  files:[`${P}/sales/prospects.csv`], set:{social:'D',sales:'D',analytics:'W'}},
+ {t:'Numbers, money, and a summary', who:'analytics → finance → founder',
+  say:'Analytics reports traffic, sign-ups and conversion, and suggests next experiments. Finance compares spend to the budget in <code>goals.md</code> and checks runway. The founder writes the retro: what shipped, results against goals, decisions made, money spent, and which workflow to run next. The run is done.',
+  cmd:['aos handoff analytics; aos handoff finance','aos handoff retro --artifacts .../launch-retro.md','aos status   # product-launch: done'],
+  files:[`${P}/retro/launch-retro.md`, 'workspace/context/decisions.md'], set:{analytics:'D',finance:'D',retro:'D'}}
+];
+
+const clone = o => JSON.parse(JSON.stringify(o));
+let st = {i:0, ev:clone(EV0)};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const svg = $('dag');
+const ns = 'http://www.w3.org/2000/svg';
+const edge = (a, b) => {
+  if (b === 'launch-campaign') {
+    const s = byId[a];
+    return a === 'research' ? `M305 ${s.y+18}H510V${byId[b].y-2}` : `M305 ${s.y+18}H510`;
+  }
+  if (a === 'launch-campaign') { const y = byId.social.y - 14, t = byId[b].x; return `M510 ${byId[a].y+H}V${y}H${t}V${byId[b].y-2}`; }
+  const p = byId[a], c = byId[b], y1 = p.y + H, y2 = c.y - 2, m = (y1 + y2) / 2;
+  return `M${p.x} ${y1}C${p.x} ${m} ${c.x} ${m} ${c.x} ${y2}`;
+};
+const r6 = byId.review.y + 18, r5 = byId['build-backend'].y + 18;
+svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`
+ + `<text class="tk" x="220" y="14" text-anchor="middle">build track</text><text class="tk" x="518" y="${byId['launch-campaign'].y+H+20}">runs alongside</text><text class="tk" x="518" y="${byId['launch-campaign'].y+H+36}">the build</text>`
+ + S.flatMap(s => s.after.map(a => `<path class="e" data-e="${a}>${s.id}" d="${edge(a, s.id)}"${a==='prd'&&s.id==='launch-campaign'?'':' marker-end="url(#ah)"'}/>`)).join('')
+ + `<path class="rw" d="M135 ${r6}C12 ${r6} 12 ${r5} 33 ${r5}" marker-end="url(#ah)"/><path class="rw" d="M305 ${r6}C428 ${r6} 428 ${r5} 407 ${r5}" marker-end="url(#ah)"/>`
+ + `<text class="lbl" x="452" y="${(r5+r6)/2+4}">fail → rework</text>`
+ + S.map(s => `<g class="n P" data-n="${s.id}"><title>${s.label}: ${s.agent}</title><rect x="${s.x-W/2}" y="${s.y}" width="${W}" height="${H}" rx="8"/><text x="${s.x}" y="${s.y+23}" text-anchor="middle">${s.label}</text></g>`
+   + (s.gate ? `<g class="gate"><rect x="${s.x+W/2-40}" y="${s.y-9}" width="48" height="17" rx="8.5"/><text x="${s.x+W/2-16}" y="${s.y+3.5}" text-anchor="middle">${s.gate}</text></g>` : '')).join('');
+
+const GUARD = [
+ ['paid','ElevenLabs text to speech, speech to text and other paid voice calls','You agree to the cost, then aos grant paid'],
+ ['deploy','kubectl/helm changes, git push to main or production, force pushes, merging PRs or creating releases through a tool','Approving the release step'],
+ ['publish','Posting to Slack, publishing or scheduling public posts','Approving the social step'],
+ ['outreach','Sending emails, messages or AI phone calls to people outside the team','Approving the sales step'],
+ ['spend','Creating or enabling ad campaigns, changing budgets or billing','aos grant spend'],
+ ['voice-clone','Creating or cloning a voice (needs the speaker’s written consent)','aos grant voice-clone'],
+ ['delete','rm -rf on root or home, DROP TABLE and other data-destroying commands','aos grant delete']];
+$('gt').innerHTML = GUARD.map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const TREE = [
+ ['context/','Shared memory: goals, product, client, brand, tech-stack and the decision log. Every agent runs aos context first, which prints these.'],
+ ['runs/&lt;id&gt;/run.json','The run: each step’s status, attempts, approvals and rework notes.'],
+ ['runs/&lt;id&gt;/handoffs/','One summary per finished step. This is how the next agent learns what happened before it.'],
+ ['projects/&lt;name&gt;/','The deliverables, one subfolder per step, with a README that ticks off what is done.'],
+ ['approvals/','requests.json holds the gates waiting for you, and grants.json holds the permissions that are active and when they expire.'],
+ ['knowledge/','index.json and INDEX.md: every deliverable, tagged by type (prd, design, code, qa…), searchable with /kb.'],
+ ['activity.log','Every event in time order. The aos ui dashboard reads it.'],
+ ['paused.json','Present only while the team is paused, for example when a usage quota is reached.']];
+$('tree').innerHTML = TREE.map(t => `<div><code>workspace/${t[0]}</code><br>${t[1]}</div>`).join('');
+
+const state = upto => {
+  const m = Object.fromEntries(S.map(s => [s.id, 'P']));
+  for (let k = 0; k <= upto; k++) Object.assign(m, st.ev[k].set);
+  return m;
+};
+const NAMES = {P:'waiting',R:'ready',W:'working',A:'needs you',D:'done',F:'failed',X:'rejected'};
+
+const render = () => {
+  const e = st.ev[st.i], m = state(st.i), cur = new Set(Object.keys(e.set));
+  svg.querySelectorAll('.n').forEach(g => {
+    const id = g.dataset.n;
+    g.setAttribute('class', `n ${m[id]}${cur.has(id) ? ' cur' : ''}`);
+    g.querySelector('title').textContent = `${byId[id].label}: ${byId[id].agent} (${NAMES[m[id]]})`;
+  });
+  svg.querySelectorAll('.e').forEach(p => {
+    const [a, b] = p.dataset.e.split('>');
+    p.classList.toggle('live', m[a] === 'D' && cur.has(b) && /[RWA]/.test(m[b]));
+  });
+  svg.querySelectorAll('.rw').forEach(p => p.classList.toggle('on', !!e.rework));
+  const last = st.i === st.ev.length - 1;
+  $('cnt').textContent = `Step ${st.i + 1} of ${st.ev.length}`;
+  const sp = $('st');
+  sp.className = 'pill' + (e.gate ? ' wait' : e.rework ? ' fail' : '');
+  sp.textContent = e.gate ? 'waiting for you' : e.rework ? 'rework' : last ? 'run done' : 'running';
+  $('ttl').textContent = e.t;
+  $('who').textContent = e.who;
+  $('say').innerHTML = `<p>${e.say}</p>`;
+  $('cmd').innerHTML = e.cmd.map(l => l.startsWith('#') ? `<span class="c">${esc(l)}</span>` : (l.startsWith('/') || l.startsWith(' ') ? '' : '$ ') + esc(l)).join('\n');
+  $('fw').innerHTML = e.files.length ? `<b style="font-size:14px">Files written</b><ul class="files">${e.files.map(f => `<li><code>${esc(f)}</code></li>`).join('')}</ul>` : '';
+  $('bar').style.width = `${(st.i + 1) / st.ev.length * 100}%`;
+  const back = `<button id="bk"${st.i ? '' : ' disabled'}>Back</button>`;
+  $('ctl').innerHTML = e.gate
+    ? `${back}<button class="ok" id="ap">Approve</button><button class="no" id="rj">Reject</button>`
+    : `${back}${last ? '<button class="go" id="rs">Run it again</button>' : '<button class="go" id="nx">Next</button>'}`;
+  window.claude?.hot?.snapshot?.(() => st);
+};
+
+const go = d => { st.i = Math.max(0, Math.min(st.ev.length - 1, st.i + d)); render(); };
+const reject = () => {
+  const e = st.ev[st.i], g = e.gate, ids = g.join(', '), before = e.kind === 'before';
+  const r1 = before
+    ? {t:'You said no for now', who:'you', say:`Rejecting a <b>before</b> gate marks ${ids} as rejected, so nothing runs and no permission is granted. The founder asks what you want changed. Later you can approve the step, or skip it with <code>aos skip</code>.`,
+       cmd:[`aos reject ${g[0]} --reason "Wait until the landing page is live"`], files:['workspace/approvals/requests.json'], set:Object.fromEntries(g.map(x => [x, 'X']))}
+    : {t:'You sent it back', who:'you → ' + g.map(x => byId[x].agent).join(' + '), say:`Rejecting an <b>after</b> gate sends ${ids} back to ${g.length > 1 ? 'their agents' : 'its agent'}. Your reason is attached as rework notes, so the next <code>aos context</code> shows it, and the agent redoes the work.`,
+       cmd:[`aos reject ${g[0]} --reason "Target busy parents, not students"`, `aos start ${g[0]}`], files:[`workspace/runs/${RUN}/run.json`], set:Object.fromEntries(g.map(x => [x, 'W']))};
+  const r2 = {...clone(e), t:'Back to you', say:(before ? 'You changed your mind, so the gate is open again. ' : 'The agent made your changes and handed off again. ') + 'You decide again.',
+    cmd:before ? [`aos approvals   # ${ids} waiting`] : [`aos handoff ${g[0]} --summary-file notes.md`, `# ${ids} needs approval`]};
+  st.ev.splice(st.i + 1, 0, r1, r2); go(1);
+};
+$('ctl').addEventListener('click', ev => {
+  const id = ev.target.id;
+  if (id === 'nx' || id === 'ap') go(1);
+  else if (id === 'bk') go(-1);
+  else if (id === 'rj') reject();
+  else if (id === 'rs') { st = {i:0, ev:clone(EV0)}; render(); }
+});
+addEventListener('keydown', ev => {
+  if (ev.target.closest('input,textarea')) return;
+  if (ev.key === 'ArrowLeft') go(-1);
+  if (ev.key === 'ArrowRight' && !st.ev[st.i].gate) go(1);
+});
+const start = d => { if (d && Array.isArray(d.ev) && d.ev.length) st = d; render(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
