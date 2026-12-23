@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skills All You Need: an AI company in a folder</title>
-<meta name="description" content="101 business skills, a 17-agent team led by a founder agent, and an engine for shared memory, workflows and human approvals. Built for Claude Code.">
+<meta name="description" content="102 business skills, a 17-agent team led by a founder agent, and an engine for shared memory, workflows and human approvals. Built for Claude Code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -135,6 +135,12 @@ nav ul a:hover{color:var(--ink)}
 .start{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .start h3{margin-bottom:12px}
 @media (max-width:860px){.start{grid-template-columns:1fr}}
+.walk-head{margin:56px 0 24px}
+.walk .term{margin-top:12px;max-width:68ch}
+.walk ul{color:var(--slate);font-size:15.5px;margin:8px 0 0;padding-left:20px;max-width:68ch;display:grid;gap:6px}
+.walk li li{counter-increment:none;padding:0}
+.walk li li::before{content:none}
+.walk-note{color:var(--slate);margin-top:8px;max-width:72ch}
 footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--slate);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 </style>
@@ -280,6 +286,42 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <div class="term"><button class="copy" type="button" data-copy="./scripts/install.sh --project ~/code/my-app">Copy</button><span class="p">$</span> ./scripts/install.sh --project ~/code/my-app<br><br><span class="c"># or make every skill available everywhere</span><br><span class="p">$</span> ./scripts/install.sh --global<br><br><span class="c"># see progress and approvals</span><br>/team-status&nbsp;&nbsp;/approve&nbsp;&nbsp;/kb pricing</div>
       </div>
     </div>
+
+    <h3 id="step-by-step" class="walk-head">Step by step</h3>
+    <ol class="steps walk">
+      <li>
+        <div class="row"><b>Open Claude Code in the repo folder</b></div>
+        <p>The skills, agents, slash commands and hooks are already in <code>.claude/</code>, so Claude Code loads them by itself. You don't need to install anything for this folder.</p>
+        <div class="term"><button class="copy" type="button" data-copy="cd skills-all-you-need&#10;claude">Copy</button><span class="p">$</span> cd skills-all-you-need<br><span class="p">$</span> claude</div>
+      </li>
+      <li>
+        <div class="row"><b>Create the workspace (once)</b></div>
+        <p>This makes <code>workspace/</code>, your business data: shared memory, runs, approvals and the knowledge base. It does not add skills. Running it again never overwrites your files.</p>
+        <div class="term"><button class="copy" type="button" data-copy="python3 orchestration/bin/aos init">Copy</button><span class="p">$</span> python3 orchestration/bin/aos init</div>
+      </li>
+      <li>
+        <div class="row"><b>Start the office dashboard</b></div>
+        <p>Run it in a second terminal and keep it running. The office only shows while this server runs, and stays empty until a run starts.</p>
+        <div class="term"><button class="copy" type="button" data-copy="python3 orchestration/bin/aos ui">Copy</button><span class="p">$</span> python3 orchestration/bin/aos ui&nbsp;&nbsp;<span class="c"># open http://127.0.0.1:8765/</span></div>
+      </li>
+      <li>
+        <div class="row"><b>Give the team a goal</b></div>
+        <p>Inside Claude Code:</p>
+        <div class="term"><button class="copy" type="button" data-copy="/orchestrate Launch an invoicing app for freelancers. Budget 2 lakh INR, live by March.">Copy</button>/orchestrate Launch an invoicing app for freelancers.<br>Budget 2 lakh INR, live by March.</div>
+        <p>This is what happens next:</p>
+        <ul>
+          <li>Claude becomes the founder agent and asks a few questions (customer, tech stack, project name, approvals). It saves your answers to <code>workspace/context/</code>.</li>
+          <li>It picks a workflow (here <code>product-launch</code>) and starts a run.</li>
+          <li>It sends each ready step to the right agent. Each agent saves its work to <code>workspace/projects/&lt;name&gt;/</code> and hands off to the next one.</li>
+          <li>At the approval gates (PRD, design, deploy, anything paid) the run stops and asks you. Answer in the chat or in the dashboard inbox.</li>
+        </ul>
+      </li>
+      <li>
+        <div class="row"><b>Check on it</b></div>
+        <p>At any time, with <code>/team-status</code>, <code>/approve</code>, <code>/kb &lt;search&gt;</code> or <code>/remember &lt;fact&gt;</code>.</p>
+      </li>
+    </ol>
+    <p class="walk-note"><b>Want the skills somewhere else?</b> <code>./scripts/install.sh --global</code> links the skills and agents into <code>~/.claude/</code> so every project can use them. <code>./scripts/install.sh --project &lt;path&gt;</code> copies the whole team, engine included, into another project.</p>
   </div>
 </section>
 

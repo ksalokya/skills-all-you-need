@@ -64,6 +64,46 @@ Needs Claude Code and Python 3.9+. Nothing else to install.
 
 <br>
 
+## 🪜 Step by step
+
+**1. Open Claude Code in the repo folder.** The skills, agents, slash commands and hooks are already in `.claude/`, so Claude Code loads them by itself. You don't need to install anything for this folder.
+
+```bash
+cd skills-all-you-need
+claude
+```
+
+**2. Create the workspace (once).** This makes `workspace/`, your business data: shared memory, runs, approvals and the knowledge base. It does not add skills. Running it again never overwrites your files.
+
+```bash
+python3 orchestration/bin/aos init
+```
+
+**3. Start the office dashboard** in a second terminal and keep it running. The office only shows while this server runs, and stays empty until a run starts.
+
+```bash
+python3 orchestration/bin/aos ui          # open http://127.0.0.1:8765/
+```
+
+**4. Give the team a goal** inside Claude Code:
+
+```text
+/orchestrate Launch an invoicing app for freelancers. Budget 2 lakh INR, live by March.
+```
+
+This is what happens next:
+
+1. Claude becomes the founder agent and asks a few questions (customer, tech stack, project name, approvals). It saves your answers to `workspace/context/`.
+2. It picks a workflow (here `product-launch`) and starts a run.
+3. It sends each ready step to the right agent. Each agent saves its work to `workspace/projects/<name>/` and hands off to the next one.
+4. At the approval gates (PRD, design, deploy, anything paid) the run stops and asks you. Answer in the chat or in the dashboard inbox.
+
+**5. Check on it** at any time with `/team-status`, `/approve`, `/kb <search>` or `/remember <fact>`.
+
+**Want the skills somewhere else?** `./scripts/install.sh --global` links the skills and agents into `~/.claude/` so every project can use them. `./scripts/install.sh --project <path>` copies the whole team, engine included, into another project.
+
+<br>
+
 ## 👀 Watch them work
 
 ```bash
