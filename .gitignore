@@ -1,6 +1,6 @@
 # Your business data (memory, runs, approvals, knowledge) stays local by default.
 # Remove this line if you want to commit your workspace to a private repo.
-workspace/
+/workspace/
 
 # Real integration config may hold tokens; commit .mcp.json.example instead.
 .mcp.json
