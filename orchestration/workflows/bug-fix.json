@@ -1,0 +1,14 @@
+{
+  "id": "bug-fix",
+  "title": "Fix a reported bug",
+  "description": "Triage, fix, review, test and ship a bug fix. Started automatically by the bug.reported trigger.",
+  "max_loops": 3,
+  "steps": [
+    {"id": "triage", "agent": "engineering-lead-agent", "task": "Reproduce the bug, find the likely area, set severity, and write the fix ticket.", "skills": ["bug-detection", "task-breakdown"], "kb_type": "plan"},
+    {"id": "fix", "agent": "backend-dev-agent", "after": ["triage"], "task": "Write a failing test, fix the root cause, and make the test pass. Hand the frontend parts to the notes if any.", "skills": ["bug-fixer"], "kb_type": "code"},
+    {"id": "review", "agent": "reviewer-agent", "after": ["fix"], "task": "Review the fix; fail if it treats a symptom or lacks a regression test.", "skills": ["code-reviewer"], "kb_type": "review", "on_fail": ["fix"]},
+    {"id": "qa", "agent": "qa-agent", "after": ["review"], "task": "Verify the fix and run the regression suite.", "skills": ["automated-testing"], "kb_type": "qa", "on_fail": ["fix"]},
+    {"id": "release", "agent": "release-agent", "after": ["qa"], "task": "Ship the fix with a rollback plan.", "skills": ["release-readiness-review"], "kb_type": "release", "approval": "before", "grants": ["deploy"]},
+    {"id": "notify", "agent": "customer-success-agent", "after": ["release"], "task": "Tell affected customers the bug is fixed and update the help center if needed.", "skills": ["customer-support", "knowledge-base-generator"], "kb_type": "support", "approval": "before", "grants": ["publish"]}
+  ]
+}

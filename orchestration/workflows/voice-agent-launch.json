@@ -1,0 +1,14 @@
+{
+  "id": "voice-agent-launch",
+  "title": "Launch an AI voice agent (ElevenLabs)",
+  "description": "Design, build, test and launch a phone or web voice agent for support, bookings or lead qualification, with privacy review and human approval before it goes live.",
+  "max_loops": 3,
+  "steps": [
+    {"id": "design", "agent": "customer-success-agent", "task": "Define the voice agent: top caller intents from real tickets or calls, the agent prompt (role, limits, AI disclosure, human handoff), voice and language, knowledge sources and tools it may use. Make 2-3 short voice samples for the human to pick from.", "skills": ["voice-agent-builder", "voiceover-generator", "speech-transcription", "knowledge-base-generator"], "deliverable": "voice-agent-spec.md and voice samples", "kb_type": "support", "approval": "after"},
+    {"id": "build", "agent": "customer-success-agent", "after": ["design"], "task": "Create the agent in ElevenLabs (connector if available, otherwise exact dashboard steps), attach the knowledge base and only the tools it needs. Do not connect a public phone number or widget yet.", "skills": ["voice-agent-builder", "api-integration-specialist"], "deliverable": "build-notes.md (agent id, settings, tools)", "kb_type": "support"},
+    {"id": "test-calls", "agent": "qa-agent", "after": ["build"], "task": "Run 20+ scripted test conversations: happy paths, unclear audio, angry caller, off-topic, wrong information, 'talk to a human'. Fail with transcripts of every failed call.", "skills": ["test-case-generator", "speech-transcription"], "deliverable": "voice-qa-report.md", "kb_type": "qa", "on_fail": ["build"]},
+    {"id": "privacy-review", "agent": "security-agent", "after": ["build"], "task": "Review data handling: recording and AI disclosure notices, what personal data is stored and for how long, tool and webhook permissions, prompt-injection risks from callers. Fail on anything that breaks the compliance rules in tech-stack.md.", "skills": ["infrastructure-security-reviewer", "api-integration-specialist"], "deliverable": "voice-privacy-review.md", "kb_type": "security", "on_fail": ["build"]},
+    {"id": "go-live", "agent": "release-agent", "after": ["test-calls", "privacy-review"], "task": "Connect the approved channel (website widget or phone number), make one live test call, and write the rollback step (disconnect the number/widget).", "skills": ["release-readiness-review"], "deliverable": "go-live-notes.md", "kb_type": "release", "approval": "before", "grants": ["publish"]},
+    {"id": "monitor", "agent": "analytics-agent", "after": ["go-live"], "task": "After the first week of real conversations, report volume, resolution rate, handoff rate, average call length, top failure reasons and cost, and recommend prompt or knowledge fixes.", "skills": ["kpi-dashboard", "customer-feedback-analyzer"], "deliverable": "voice-agent-week1.md", "kb_type": "analytics"}
+  ]
+}

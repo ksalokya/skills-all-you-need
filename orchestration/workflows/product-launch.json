@@ -1,0 +1,171 @@
+{
+  "id": "product-launch",
+  "title": "Idea to launched product",
+  "description": "The full team: research, PRD, design, build, review, QA, security, release, launch campaign, social, sales, analytics and finance. Each agent receives the handoffs of the agents before it.",
+  "max_loops": 3,
+  "steps": [
+    {
+      "id": "brief",
+      "agent": "founder-agent",
+      "task": "Turn the goal into a one-page brief: objective, target customer, budget, deadline, constraints, success metrics. Fill any empty memory files by asking the human.",
+      "deliverable": "brief.md",
+      "kb_type": "brief",
+      "approval": "after"
+    },
+    {
+      "id": "research",
+      "agent": "research-agent",
+      "after": ["brief"],
+      "task": "Validate the opportunity: market size, competitors, customer pain points and pricing signals. End with a clear recommendation (go / adjust / stop).",
+      "skills": ["market-research", "competitor-analysis", "customer-pain-point-research", "market-sizing", "pricing-strategy"],
+      "deliverable": "research-report.md",
+      "kb_type": "research"
+    },
+    {
+      "id": "prd",
+      "agent": "product-agent",
+      "after": ["research"],
+      "task": "Write the PRD: problem, users, goals and metrics, scope (MVP and later), user stories with acceptance criteria, pricing, risks and open questions.",
+      "skills": ["product-roadmap", "product-validation", "pricing-strategy"],
+      "deliverable": "prd.md",
+      "kb_type": "prd",
+      "approval": "after"
+    },
+    {
+      "id": "design",
+      "agent": "design-agent",
+      "after": ["prd"],
+      "task": "Design the MVP experience: user flows, wireframes, key screens with all states, and design tokens. Use Figma if connected; otherwise HTML/SVG mockups.",
+      "skills": ["product-designer", "ux-research", "wireframe-generator", "design-system-generator"],
+      "deliverable": "design-spec.md plus mockups",
+      "kb_type": "design",
+      "approval": "after"
+    },
+    {
+      "id": "tickets",
+      "agent": "engineering-lead-agent",
+      "after": ["design"],
+      "task": "Write the technical design and break the work into tickets (0.5-2 days each) split into backend and frontend, with acceptance criteria and order. Create them in Jira/GitHub Issues if connected.",
+      "skills": ["technical-architect", "task-breakdown", "database-engineer"],
+      "deliverable": "tech-design.md and tickets.md",
+      "kb_type": "plan"
+    },
+    {
+      "id": "build-backend",
+      "agent": "backend-dev-agent",
+      "after": ["tickets"],
+      "task": "Implement the backend tickets with tests on a feature branch. Open a pull request if GitHub is connected.",
+      "skills": ["backend-developer", "api-integration-specialist", "database-engineer"],
+      "deliverable": "code changes + build-notes.md",
+      "kb_type": "code"
+    },
+    {
+      "id": "build-frontend",
+      "agent": "frontend-dev-agent",
+      "after": ["tickets"],
+      "task": "Implement the frontend tickets from the design spec with tests on a feature branch. Open a pull request if GitHub is connected.",
+      "skills": ["frontend-developer", "mobile-app-developer"],
+      "deliverable": "code changes + build-notes.md",
+      "kb_type": "code"
+    },
+    {
+      "id": "review",
+      "agent": "reviewer-agent",
+      "after": ["build-backend", "build-frontend"],
+      "task": "Review all code changes. Hand off with --status fail if there are blocking issues; the builders get your report automatically.",
+      "skills": ["code-reviewer", "bug-detection"],
+      "deliverable": "code-review.md",
+      "kb_type": "review",
+      "on_fail": ["build-backend", "build-frontend"]
+    },
+    {
+      "id": "qa",
+      "agent": "qa-agent",
+      "after": ["review"],
+      "task": "Write and run test cases against the PRD acceptance criteria, including performance checks. Fail with exact reproduction steps if anything breaks.",
+      "skills": ["test-case-generator", "automated-testing", "performance-tester", "bug-fixer"],
+      "deliverable": "qa-report.md",
+      "kb_type": "qa",
+      "on_fail": ["build-backend", "build-frontend"]
+    },
+    {
+      "id": "security",
+      "agent": "security-agent",
+      "after": ["review"],
+      "task": "Scan code, dependencies, secrets and infrastructure config. Fail on any Critical or High finding.",
+      "skills": ["sast-scanner", "dependency-vulnerability-scanner", "secrets-scanner", "infrastructure-security-reviewer"],
+      "deliverable": "security-report.md",
+      "kb_type": "security",
+      "on_fail": ["build-backend", "build-frontend"]
+    },
+    {
+      "id": "release",
+      "agent": "release-agent",
+      "after": ["qa", "security"],
+      "task": "Run the release readiness checklist, then deploy with a rollback plan and verify health after deploy.",
+      "skills": ["release-readiness-review", "devops-cloud-engineer"],
+      "deliverable": "release-notes.md",
+      "kb_type": "release",
+      "approval": "before",
+      "grants": ["deploy"]
+    },
+    {
+      "id": "launch-campaign",
+      "agent": "growth-agent",
+      "after": ["prd", "research"],
+      "task": "Prepare the launch campaign while the product is being built: positioning, landing page copy, content plan, email sequence, ad plan and experiments. Do not publish anything yet.",
+      "skills": ["landing-page-designer", "content-strategist", "seo-specialist", "email-marketing", "google-ads-manager", "meta-ads-manager", "growth-experimentation"],
+      "deliverable": "launch-plan.md",
+      "kb_type": "campaign",
+      "approval": "after"
+    },
+    {
+      "id": "social",
+      "agent": "social-media-agent",
+      "after": ["launch-campaign", "release"],
+      "task": "Create the launch posts and visuals, then publish or schedule them on the connected channels.",
+      "skills": ["social-media-manager", "social-media-post-designer", "short-form-video-creator"],
+      "deliverable": "social-posts.md",
+      "kb_type": "campaign",
+      "approval": "before",
+      "grants": ["publish"]
+    },
+    {
+      "id": "sales",
+      "agent": "sales-agent",
+      "after": ["launch-campaign", "release"],
+      "task": "Find and qualify the first prospects, write personalised outreach, and log them in the CRM. Sending requires the human's approval.",
+      "skills": ["prospect-finder", "lead-researcher", "lead-qualification", "cold-email-writer", "linkedin-outreach", "crm-manager"],
+      "deliverable": "prospects.csv and outreach.md",
+      "kb_type": "sales",
+      "approval": "before",
+      "grants": ["outreach"]
+    },
+    {
+      "id": "analytics",
+      "agent": "analytics-agent",
+      "after": ["social", "sales"],
+      "task": "Set up tracking for the funnel and report on traffic, sign-ups, conversion and revenue. Recommend the next experiments.",
+      "skills": ["kpi-dashboard", "revenue-analytics", "growth-experimentation"],
+      "deliverable": "launch-metrics.md",
+      "kb_type": "analytics"
+    },
+    {
+      "id": "finance",
+      "agent": "finance-agent",
+      "after": ["analytics"],
+      "task": "Compare spend against budget, calculate unit economics and runway, and flag anything unprofitable.",
+      "skills": ["profitability-analyzer", "cash-flow-forecaster", "expense-tracker", "pricing-margin-optimizer"],
+      "deliverable": "finance-review.md",
+      "kb_type": "finance"
+    },
+    {
+      "id": "retro",
+      "agent": "founder-agent",
+      "after": ["finance"],
+      "task": "Summarise the run for the human: what shipped, results against goals, decisions made, and the recommended next workflow.",
+      "deliverable": "launch-retro.md",
+      "kb_type": "brief"
+    }
+  ]
+}

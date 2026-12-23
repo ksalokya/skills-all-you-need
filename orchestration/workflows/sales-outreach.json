@@ -1,0 +1,13 @@
+{
+  "id": "sales-outreach",
+  "title": "Find, qualify and contact prospects",
+  "description": "Prospect list, research, personalised outreach, follow-ups and CRM updates.",
+  "max_loops": 2,
+  "steps": [
+    {"id": "prospects", "agent": "sales-agent", "task": "Build a prospect list that matches the ideal customer profile and tier it.", "skills": ["prospect-finder", "lead-qualification"], "kb_type": "sales"},
+    {"id": "research", "agent": "research-agent", "after": ["prospects"], "task": "Research the top-tier prospects: triggers, decision makers and likely pains.", "skills": ["lead-researcher"], "kb_type": "sales"},
+    {"id": "outreach", "agent": "sales-agent", "after": ["research"], "task": "Write personalised email and LinkedIn sequences, then send them after approval and log in the CRM.", "skills": ["cold-email-writer", "linkedin-outreach", "crm-manager"], "kb_type": "sales", "approval": "before", "grants": ["outreach"]},
+    {"id": "meetings", "agent": "sales-agent", "after": ["outreach"], "task": "For booked meetings, prepare briefs, proposals and follow-ups.", "skills": ["meeting-prep", "proposal-generator", "follow-up-manager", "negotiation-assistant"], "kb_type": "sales"},
+    {"id": "pipeline-report", "agent": "analytics-agent", "after": ["meetings"], "task": "Report reply rate, meetings, pipeline value and next steps.", "skills": ["kpi-dashboard", "revenue-analytics"], "kb_type": "analytics"}
+  ]
+}

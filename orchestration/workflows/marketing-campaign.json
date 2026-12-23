@@ -1,0 +1,14 @@
+{
+  "id": "marketing-campaign",
+  "title": "Plan and run a marketing campaign",
+  "description": "Research, campaign plan, content, publishing and measurement.",
+  "max_loops": 2,
+  "steps": [
+    {"id": "insights", "agent": "research-agent", "task": "Summarise audience pains, competitor messaging and channels that work for this audience.", "skills": ["customer-pain-point-research", "competitor-analysis"], "kb_type": "research"},
+    {"id": "plan", "agent": "growth-agent", "after": ["insights"], "task": "Write the campaign plan: goal, audience, message, channels, budget, experiments and KPIs.", "skills": ["content-strategist", "growth-experimentation", "google-ads-manager", "meta-ads-manager"], "kb_type": "campaign", "approval": "after"},
+    {"id": "content", "agent": "growth-agent", "after": ["plan"], "task": "Produce the assets: blog posts, emails, ad copy, landing page and scripts.", "skills": ["blog-writer", "email-marketing", "landing-page-designer", "video-scriptwriter", "seo-specialist"], "kb_type": "campaign"},
+    {"id": "creative", "agent": "design-agent", "after": ["plan"], "task": "Design the visuals: social posts, ad creatives, infographics.", "skills": ["social-media-post-designer", "infographic-designer", "video-creator"], "kb_type": "design"},
+    {"id": "publish", "agent": "social-media-agent", "after": ["content", "creative"], "task": "Schedule and publish on the connected channels; launch ads within the approved budget.", "skills": ["social-media-manager", "short-form-video-creator"], "kb_type": "campaign", "approval": "before", "grants": ["publish", "spend"]},
+    {"id": "measure", "agent": "analytics-agent", "after": ["publish"], "task": "Report results against KPIs and recommend what to scale or stop.", "skills": ["kpi-dashboard", "growth-experimentation"], "kb_type": "analytics"}
+  ]
+}

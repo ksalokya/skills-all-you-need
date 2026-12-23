@@ -1,0 +1,11 @@
+{
+  "id": "feedback-loop",
+  "title": "Customer feedback to roadmap",
+  "description": "Analyse new customer feedback, update the knowledge base and feed the roadmap. Started automatically by the feedback.received trigger.",
+  "max_loops": 2,
+  "steps": [
+    {"id": "analyse", "agent": "customer-success-agent", "task": "Analyse the new feedback in workspace/knowledge/feedback/: themes, sentiment, churn risk and feature requests.", "skills": ["customer-feedback-analyzer", "feature-request-analyzer", "churn-prediction"], "kb_type": "feedback"},
+    {"id": "roadmap", "agent": "product-agent", "after": ["analyse"], "task": "Update the roadmap and PRD backlog based on the analysis; record decisions.", "skills": ["product-roadmap"], "kb_type": "prd", "approval": "after"},
+    {"id": "reply", "agent": "customer-success-agent", "after": ["roadmap"], "task": "Draft replies closing the loop with customers and update FAQ articles.", "skills": ["customer-support", "knowledge-base-generator"], "kb_type": "support", "approval": "before", "grants": ["publish"]}
+  ]
+}

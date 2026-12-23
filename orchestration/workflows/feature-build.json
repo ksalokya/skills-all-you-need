@@ -1,0 +1,18 @@
+{
+  "id": "feature-build",
+  "title": "Build and ship one feature",
+  "description": "PRD to production for a single feature, with review, QA and security loops.",
+  "max_loops": 3,
+  "steps": [
+    {"id": "prd", "agent": "product-agent", "task": "Write a short feature PRD with user stories and acceptance criteria, linked to existing product context.", "skills": ["product-roadmap"], "kb_type": "prd", "approval": "after"},
+    {"id": "design", "agent": "design-agent", "after": ["prd"], "task": "Design the feature screens and states using the existing design system.", "skills": ["product-designer", "wireframe-generator"], "kb_type": "design"},
+    {"id": "tickets", "agent": "engineering-lead-agent", "after": ["design"], "task": "Break the feature into backend and frontend tickets.", "skills": ["task-breakdown", "technical-architect"], "kb_type": "plan"},
+    {"id": "build-backend", "agent": "backend-dev-agent", "after": ["tickets"], "task": "Implement backend tickets with tests.", "skills": ["backend-developer"], "kb_type": "code"},
+    {"id": "build-frontend", "agent": "frontend-dev-agent", "after": ["tickets"], "task": "Implement frontend tickets with tests.", "skills": ["frontend-developer"], "kb_type": "code"},
+    {"id": "review", "agent": "reviewer-agent", "after": ["build-backend", "build-frontend"], "task": "Review the code; fail on blocking issues.", "skills": ["code-reviewer"], "kb_type": "review", "on_fail": ["build-backend", "build-frontend"]},
+    {"id": "qa", "agent": "qa-agent", "after": ["review"], "task": "Test against acceptance criteria; fail with reproduction steps.", "skills": ["test-case-generator", "automated-testing"], "kb_type": "qa", "on_fail": ["build-backend", "build-frontend"]},
+    {"id": "security", "agent": "security-agent", "after": ["review"], "task": "Scan the change for security issues; fail on Critical/High.", "skills": ["sast-scanner", "secrets-scanner", "dependency-vulnerability-scanner"], "kb_type": "security", "on_fail": ["build-backend", "build-frontend"]},
+    {"id": "release", "agent": "release-agent", "after": ["qa", "security"], "task": "Readiness check, deploy, verify, write release notes.", "skills": ["release-readiness-review", "devops-cloud-engineer"], "kb_type": "release", "approval": "before", "grants": ["deploy"]},
+    {"id": "announce", "agent": "social-media-agent", "after": ["release"], "task": "Draft the changelog post and customer announcement; publish after approval.", "skills": ["social-media-manager", "email-marketing"], "kb_type": "campaign", "approval": "before", "grants": ["publish"]}
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "_help": "Human-approval guard. A Claude Code PreToolUse hook runs `aos hook guard` before every Bash and MCP tool call. If a call matches a rule and the human has not granted that scope (by approving a workflow step that grants it, or with `aos grant`), the call is blocked. Only active once workspace/ exists. Turn off for one session with AOS_GUARD=off. Edit these rules to fit your business. For MCP tools the pattern is matched against '<tool name> <input JSON>'.",
+  "rules": [
+    {
+      "scope": "paid",
+      "tool": "Bash",
+      "pattern": "voice\\.py\\s+(tts|stt)\\b(?!.*--dry-run)",
+      "why": "uses paid ElevenLabs credits"
+    },
+    {
+      "scope": "paid",
+      "tool": "mcp__*eleven*",
+      "pattern": "^mcp__\\S*(text_to_speech|speech_to_text|speech_to_speech|text_to_sound|text_to_music|dub|isolate|create_agent|update_agent)",
+      "why": "uses paid ElevenLabs credits"
+    },
+    {
+      "scope": "deploy",
+      "tool": "Bash",
+      "pattern": "\\b(kubectl\\s+(apply|create|delete|rollout|scale|set)|helm\\s+(install|upgrade|uninstall|rollback)|terraform\\s+(apply|destroy)|pulumi\\s+(up|destroy)|vercel\\s+.*--prod|netlify\\s+deploy\\s+.*--prod|fly(ctl)?\\s+deploy|gcloud\\s+(run\\s+deploy|app\\s+deploy)|aws\\s+.*deploy|eb\\s+deploy|serverless\\s+deploy|npm\\s+publish|gh\\s+release\\s+create)\\b",
+      "why": "deploys or publishes to production"
+    },
+    {
+      "scope": "deploy",
+      "tool": "Bash",
+      "pattern": "git\\s+push\\b.*(\\b(main|master|production|prod|release)\\b|--force|-f\\b)",
+      "why": "pushes to a protected branch or force-pushes"
+    },
+    {
+      "scope": "deploy",
+      "tool": "mcp__*",
+      "pattern": "^mcp__\\S*(merge_pull_request|merge_pr|create_release|delete_branch)",
+      "why": "merges or releases code through an integration"
+    },
+    {
+      "scope": "publish",
+      "tool": "mcp__*slack*",
+      "pattern": "^mcp__\\S*(send|post|schedule)",
+      "why": "posts to Slack"
+    },
+    {
+      "scope": "outreach",
+      "tool": "mcp__*",
+      "pattern": "^mcp__\\S*(send_email|send_mail|send_draft|send_message|send_invitation|connect_request|outbound_call|batch_call|start_call)",
+      "why": "sends email, messages or AI phone calls to people outside the team"
+    },
+    {
+      "scope": "publish",
+      "tool": "mcp__*",
+      "pattern": "^mcp__\\S*(publish|create_post|share_post|tweet|schedule_post)",
+      "why": "publishes public content"
+    },
+    {
+      "scope": "voice-clone",
+      "tool": "mcp__*",
+      "pattern": "^mcp__\\S*(clone|create_voice|add_voice|voice_design|create_previews)",
+      "why": "creates or clones a voice; needs the speaker's written consent"
+    },
+    {
+      "scope": "spend",
+      "tool": "mcp__*",
+      "pattern": "^mcp__\\S*(create_campaign|enable_campaign|update_budget|create_payment|create_refund|create_charge|create_invoice)",
+      "why": "spends money or changes billing"
+    },
+    {
+      "scope": "delete",
+      "tool": "Bash",
+      "pattern": "\\brm\\s+-rf\\s+(/|~|\\$HOME|\\*)|\\bdrop\\s+(database|table)\\b|\\btruncate\\s+table\\b",
+      "why": "destroys data"
+    }
+  ]
+}

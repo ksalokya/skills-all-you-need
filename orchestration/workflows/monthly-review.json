@@ -1,0 +1,12 @@
+{
+  "id": "monthly-review",
+  "title": "Monthly business review",
+  "description": "Finance, KPIs, competitors and next month's priorities.",
+  "max_loops": 1,
+  "steps": [
+    {"id": "numbers", "agent": "finance-agent", "task": "Close the month: revenue, expenses, margins, cash flow and runway.", "skills": ["revenue-analytics", "expense-tracker", "cash-flow-forecaster", "financial-report-generator"], "kb_type": "finance"},
+    {"id": "kpis", "agent": "analytics-agent", "after": [], "task": "Update the KPI dashboard and explain big changes.", "skills": ["kpi-dashboard"], "kb_type": "analytics"},
+    {"id": "market", "agent": "research-agent", "after": [], "task": "Summarise competitor moves and market changes this month.", "skills": ["competitor-monitoring"], "kb_type": "research"},
+    {"id": "priorities", "agent": "founder-agent", "after": ["numbers", "kpis", "market"], "task": "Write the monthly review and propose next month's top 3 priorities and workflows to run.", "kb_type": "brief", "approval": "after"}
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "_help": "Integration registry. `match` lists MCP server-name patterns that count as this integration. `fallback` tells agents what to do when it is not connected. Setup: docs/INTEGRATIONS.md",
+  "integrations": [
+    {
+      "name": "GitHub",
+      "match": [
+        "github*"
+      ],
+      "used_by": [
+        "engineering-lead-agent",
+        "backend-dev-agent",
+        "frontend-dev-agent",
+        "reviewer-agent",
+        "security-agent",
+        "release-agent"
+      ],
+      "fallback": "work in the local git repo; write PR description to the deliverables folder"
+    },
+    {
+      "name": "Figma",
+      "match": [
+        "figma*"
+      ],
+      "used_by": [
+        "design-agent",
+        "frontend-dev-agent"
+      ],
+      "fallback": "deliver HTML/SVG mockups in the deliverables folder"
+    },
+    {
+      "name": "Slack",
+      "match": [
+        "slack*"
+      ],
+      "used_by": [
+        "founder-agent",
+        "release-agent",
+        "social-media-agent",
+        "customer-success-agent"
+      ],
+      "fallback": "write the message to the deliverables folder for the human to post"
+    },
+    {
+      "name": "Gmail",
+      "match": [
+        "gmail*",
+        "google-mail*",
+        "*email*"
+      ],
+      "used_by": [
+        "sales-agent",
+        "customer-success-agent",
+        "growth-agent"
+      ],
+      "fallback": "write drafts to the deliverables folder; never send without approval"
+    },
+    {
+      "name": "Notion",
+      "match": [
+        "notion*"
+      ],
+      "used_by": [
+        "founder-agent",
+        "product-agent",
+        "research-agent"
+      ],
+      "fallback": "keep docs in workspace/knowledge/"
+    },
+    {
+      "name": "Jira",
+      "match": [
+        "jira*",
+        "atlassian*"
+      ],
+      "used_by": [
+        "engineering-lead-agent",
+        "qa-agent"
+      ],
+      "fallback": "write tickets to tickets.md (or GitHub Issues if connected)"
+    },
+    {
+      "name": "Linear",
+      "match": [
+        "linear*"
+      ],
+      "used_by": [
+        "engineering-lead-agent",
+        "qa-agent"
+      ],
+      "fallback": "write tickets to tickets.md"
+    },
+    {
+      "name": "LinkedIn",
+      "match": [
+        "linkedin*"
+      ],
+      "used_by": [
+        "sales-agent",
+        "social-media-agent"
+      ],
+      "fallback": "write posts and messages for the human to send manually"
+    },
+    {
+      "name": "CRM",
+      "match": [
+        "hubspot*",
+        "salesforce*",
+        "pipedrive*",
+        "zoho*",
+        "*crm*"
+      ],
+      "used_by": [
+        "sales-agent",
+        "customer-success-agent",
+        "analytics-agent"
+      ],
+      "fallback": "keep the pipeline in workspace/knowledge/sales/pipeline.csv"
+    },
+    {
+      "name": "Analytics",
+      "match": [
+        "*analytics*",
+        "posthog*",
+        "mixpanel*",
+        "amplitude*",
+        "stripe*"
+      ],
+      "used_by": [
+        "analytics-agent",
+        "finance-agent"
+      ],
+      "fallback": "ask the human for an export (CSV) and analyse it locally"
+    },
+    {
+      "name": "ElevenLabs",
+      "match": [
+        "elevenlabs*",
+        "*eleven*"
+      ],
+      "used_by": [
+        "design-agent",
+        "growth-agent",
+        "social-media-agent",
+        "customer-success-agent",
+        "research-agent",
+        "sales-agent"
+      ],
+      "fallback": "use `.claude/skills/voiceover-generator/scripts/voice.py` (needs ELEVENLABS_API_KEY; paid, so ask first); if neither is set up, write the script for a human to record"
+    }
+  ]
+}

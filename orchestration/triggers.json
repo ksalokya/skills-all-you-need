@@ -1,0 +1,40 @@
+{
+  "_help": "Events start workflows automatically. Fire one with: aos trigger <event> --detail \"...\". Agents can also fire events when they hand off: aos handoff <step> --emit <event>. Patterns use shell-style wildcards.",
+  "triggers": [
+    {
+      "event": "bug.reported",
+      "workflow": "bug-fix",
+      "goal": "Fix bug: {detail}"
+    },
+    {
+      "event": "feedback.received",
+      "workflow": "feedback-loop",
+      "goal": "Act on new customer feedback: {detail}"
+    },
+    {
+      "event": "feature.approved",
+      "workflow": "feature-build",
+      "goal": "Build feature: {detail}"
+    },
+    {
+      "event": "campaign.requested",
+      "workflow": "marketing-campaign",
+      "goal": "Run campaign: {detail}"
+    },
+    {
+      "event": "pipeline.low",
+      "workflow": "sales-outreach",
+      "goal": "Refill the sales pipeline: {detail}"
+    },
+    {
+      "event": "month.closed",
+      "workflow": "monthly-review",
+      "goal": "Monthly review: {detail}"
+    },
+    {
+      "event": "voice.agent.requested",
+      "workflow": "voice-agent-launch",
+      "goal": "Launch a voice agent: {detail}"
+    }
+  ]
+}
